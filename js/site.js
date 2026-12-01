@@ -75,7 +75,7 @@
     q5: 'بياناتي فين؟', a5: 'في فولدر المستخدم بتاعك على ويندوز (AppData). لو شلت البرنامج بتفضل موجودة، ولما تسطّبه تاني كل حاجة بترجع.',
     q6: 'لقيت مشكلة أو عندك فكرة؟', a6: '<a class="link" href="https://github.com/A7MAD17400/aflamak/issues/new">ابعتها هنا</a>، أو من <b>بلّغ عن مشكلة</b> جوه البرنامج.',
     foot_about: 'برنامج مجاني لويندوز بيحوّل فولدر الأفلام لمكتبة بجد.',
-    foot_links: 'روابط', l_gh: 'GitHub', l_rel: 'آخر إصدار', l_issues: 'بلّغ عن مشكلة أو ابعت فكرة',
+    foot_links: 'روابط', l_gh: 'GitHub', l_rel: 'آخر إصدار', l_issues: 'بلّغ عن مشكلة أو ابعت فكرة', l_me: 'من صنع أحمد رجب',
     foot_credits: 'المصادر',
     c1: 'تقييمات Letterboxd: بيانات منشورة من Titouan Mokrani (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)، وتقييمات الأفلام الجديدة من <a href="https://letterboxd.com">Letterboxd</a>.',
     c2: 'معلومات الأفلام من IMDb و Cinemeta، وتفاصيل إضافية والأسامي العربي من <a href="https://www.wikidata.org">Wikidata</a>.',
