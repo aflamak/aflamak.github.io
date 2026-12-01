@@ -107,9 +107,9 @@ html:not(.js) .rv { opacity: 1; translate: none; }
 .hero { padding-block: clamp(36px, 6vw, 72px) clamp(8px, 2vw, 24px); overflow-x: clip; }
 .hero-grid { display: grid; gap: clamp(28px, 6vw, 44px); align-items: center; }
 .hero-copy { display: grid; justify-items: center; text-align: center; min-width: 0; }
-.lockup { display: grid; justify-items: center; gap: 4px; margin-block-end: 22px; }
+.lockup { display: inline-grid; justify-items: end; gap: 6px; margin-block-end: 28px; }
 .lockup img { width: 132px; height: auto; mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent), linear-gradient(0deg, transparent, #000 10% 90%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
-.lockup span { display: none; font: 500 15px/1 "Jost", var(--sans); letter-spacing: .24em; text-indent: .24em; color: #fff; direction: ltr; }
+.lockup span { display: none; font: 500 15px/1 "Jost", var(--sans); letter-spacing: .24em; text-indent: 0; margin-inline-end: -.24em; color: #fff; direction: ltr; }
 :root[lang="en"] .lockup span { display: block; }
 .hero h1 { font-size: clamp(2.2rem, 7.4vw, 3.6rem); max-width: 22ch; text-wrap: balance; text-shadow: 0 0 18px color-mix(in srgb, var(--white) 14%, transparent), 1px 0 color-mix(in srgb, var(--hot) 30%, transparent), -1px 0 color-mix(in srgb, var(--cool) 30%, transparent); }
 :root[lang="ar"] .hero h1 { max-width: 18ch; }
