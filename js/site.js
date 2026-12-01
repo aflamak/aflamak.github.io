@@ -174,53 +174,133 @@
     h.classList.add('split');
   }
 
-  /* ---------- hero: messy download folders -> real library ---------- */
+  /* ---------- hero: messy download folders -> sorted library, driven by scroll ---------- */
+  /* Film titles here are always the English ones (no Arabic films in this set). */
+  var FX_FILMS = [
+    ['Interstellar', 2014, 'h01', 'Interstellar.2014.2160p.UHD.BluRay.x265'], ['Coco', 2017, 'h04', 'Coco.2017.1080p.WEBRip.x264-RARBG'],
+    ['Spirited Away', 2001, 'h11', 'Spirited.Away.2001.BDRip.AC3'], ['Toy Story', 1995, 'h16', 'Toy.Story.1995.REMASTERED.1080p.WEB-DL'],
+    ['Arrival', 2016, 'h21', 'Arrival.2016.2160p.UHD.HDR.x265-GROUP'],
+    ['Inception', 2010, 'h02', 'Inception.2010.720p.BRRip.XviD-RARBG'], ['Finding Nemo', 2003, 'h05', 'Finding.Nemo.2003.BDRip.1080p.AC3'],
+    ['The Lion King', 1994, 'h15', 'The.Lion.King.1994.720p.BluRay.x264'], ['Your Name', 2016, 'h12', '[SubsPlease] Kimi no Na wa (2016) [BD 1080p]'],
+    ['Klaus', 2019, 'h19', 'Klaus.2019.WEBRip.1080p.NF.DDP5.1'],
+    ['Dune: Part Two', 2024, 'h03', 'Dune.Part.Two.2024.1080p.WEB-DL.x265-YTS'], ['Inside Out', 2015, 'h10', 'Inside.Out.2015.1080p.BluRay.DTS.x264'],
+    ['Back to the Future', 1985, 'h07', 'Back.To.The.Future.1985.REMASTERED.720p'], ['Up', 2009, 'h14', 'Up.2009.1080p.BluRay.x264-YIFY'],
+    ['Life of Pi', 2012, 'h20', 'Life.of.Pi.2012.3D.HSBS.1080p'],
+    ['WALL-E', 2008, 'h13', 'WALL-E.2008.BluRay.1080p.DTS-HD.MA'], ['Aladdin', 1992, 'h17', 'Aladdin.1992.1080p.BluRay.x265-RARBG'],
+    ['Into the Spider-Verse', 2018, 'h06', 'Spider-Man.Into.The.Spider-Verse.2018.WEBRip'], ['Life Is Beautiful', 1997, 'h08', 'La.Vita.E.Bella.1997.BluRay.x264-CiNEFiLE'],
+    ['Ratatouille', 2007, 'h18', 'Ratatouille.2007.BDRip.x264.AAC']
+  ];
   var fxBtns = [];
   function fxLang() {
     fxBtns.forEach(function (b) {
-      var ttl = b.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en'), year = $('small', b).textContent, messy = $('.fx-lm', b).textContent;
-      $('.fx-lc b', b).textContent = ttl;
-      b.setAttribute('aria-label', (lang === 'ar' ? 'فولدر ' : 'Folder ') + messy + (lang === 'ar' ? '، اضغط تشوف ' : ': show ') + ttl + ', ' + year);
+      var m = b._m;
+      b.setAttribute('aria-label', (lang === 'ar' ? 'فولدر ' : 'Folder ') + m.m + (lang === 'ar' ? '، اضغط تشوف ' : ': show ') + m.t + ', ' + m.y);
     });
   }
   function heroFx() {
-    var stage = $('#fx-stage'), box = $('#fx'); if (!stage) return;
-    fxBtns = $$('.fx-btn', stage); fxLang();
-    if (reduce.matches) return; /* CSS already shows the finished posters */
-    var cur = null, curBy = '', visible = true, timer = 0, idleAt = 0, order = [], oi = 0;
-    var IDLE = 3200, HOLD = 2800, GAP = 900;
-    function show(b, by) { if (cur && cur !== b) cur.classList.remove('is-on'); cur = b; curBy = by; b.classList.add('is-on'); }
-    function hide(b) { b.classList.remove('is-on'); if (cur === b) { cur = null; curBy = ''; } }
-    function shuffle() { order = fxBtns.map(function (_, i) { return i; }); for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; } oi = 0; }
-    function schedule(ms) { clearTimeout(timer); timer = setTimeout(step, ms); }
-    function step() {
-      if (!visible || document.hidden) return; /* resumes from setVisible */
-      if (curBy === 'user') { schedule(IDLE); return; }
-      var wait = IDLE - (Date.now() - idleAt);
-      if (wait > 0) { schedule(wait + 50); return; }
-      if (cur) { hide(cur); schedule(GAP); return; }
-      if (oi >= order.length) shuffle();
-      show(fxBtns[order[oi++]], 'auto'); schedule(HOLD);
-    }
-    function user(b, on) { idleAt = Date.now(); if (on) show(b, 'user'); else hide(b); schedule(IDLE + 400); }
-    fxBtns.forEach(function (b) {
-      b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') user(b, true); });
-      b.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') user(b, false); });
-      b.addEventListener('focus', function () { user(b, true); });
-      b.addEventListener('blur', function () { user(b, false); });
-      /* touch: tap toggles */
-      b.addEventListener('click', function () { if (b.classList.contains('is-on') && curBy === 'user' && !b.matches(':hover, :focus')) user(b, false); else if (!b.classList.contains('is-on') || curBy !== 'user') user(b, true); });
+    var stage = $('#fx-stage'), box = $('#fx'), hero = $('#top'), pin = $('.hero-pin'), spot = $('.fx-spot', stage); if (!stage) return;
+    var N = FX_FILMS.length, COLS = 5, ROWS = 4, LAB = 0;
+    function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function bez(x1, y1, x2, y2) { return function (x) { if (x <= 0) return 0; if (x >= 1) return 1; var t = x, i, cx, d; for (i = 0; i < 6; i++) { cx = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t - x; d = 3 * (1 - t) * (1 - t) * x1 + 6 * (1 - t) * t * (x2 - x1) + 3 * t * t * (1 - x2); if (Math.abs(d) < 1e-5) break; t -= cx / d; } t = Math.min(1, Math.max(0, t)); return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t; }; }
+    var easeMove = bez(.21, .76, .25, 1), easeFlip = bez(.45, 0, .2, 1);
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    var r = rng(11), perm = [], layers = [], i;
+    for (i = 0; i < N; i++) perm.push(i);
+    for (i = N - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t0 = perm[i]; perm[i] = perm[j]; perm[j] = t0; }
+    for (i = 0; i < N; i++) layers.push(i < 7 ? 0 : i < 14 ? 1 : 2);
+    for (i = N - 1; i > 0; i--) { var k = Math.floor(r() * (i + 1)), t1 = layers[i]; layers[i] = layers[k]; layers[k] = t1; }
+    var rtl = document.documentElement.dir === 'rtl';
+    var cards = FX_FILMS.map(function (f, n) {
+      var L = layers[n], col = n % COLS, row = Math.floor(n / COLS), pc = perm[n] % COLS, pr = Math.floor(perm[n] / COLS);
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-btn'; b._m = { t: f[0], y: f[1], m: f[3] };
+      b.style.setProperty('--e', Math.round(r() * 520) + 'ms');
+      b.innerHTML = '<span class="fx-card"><span class="fx-face fx-f l' + L + '"><svg class="fx-folder" viewBox="0 0 64 52" aria-hidden="true"><use href="#i-wfolder"/></svg><span class="fx-mess" aria-hidden="true"></span></span>' +
+        '<span class="fx-face fx-b"><img src="assets/img/hero/' + f[2] + '.webp" width="140" height="210" alt="" draggable="false" decoding="async"></span></span>' +
+        '<span class="fx-lc" aria-hidden="true"><b lang="en" dir="ltr"></b><small></small></span>';
+      $('.fx-mess', b).textContent = f[3]; $('.fx-lc b', b).textContent = f[0]; $('.fx-lc small', b).textContent = f[1];
+      stage.insertBefore(b, spot);
+      var wave = ((row * COLS + (rtl ? COLS - 1 - col : col)) / (N - 1));
+      return { b: b, card: $('.fx-card', b), lab: $('.fx-lc', b), L: L, col: col, row: row,
+        nx: .5 + ((pc + .5) / COLS - .5) * .8 + (r() - .5) * .15, ny: .5 + ((pr + .5) / ROWS - .5) * .64 + (r() - .5) * .13,
+        rot: (r() - .5) * 38, s0: .9 + L * .22, start: .4 * Math.pow(wave, .85) + (r() - .5) * .03,
+        ph: r() * 6.28, sp: .45 + r() * .4, amp: 1.6 + L * 1.5, hv: 0, ht: 0, px: 0, py: 0, gx: 0, gy: 0, key: '', ckey: '', lk: '', z: -1 };
     });
-    function boxVisible() { var r = box.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
-    function setVisible(v) {
-      visible = v && !document.hidden;
-      if (!visible) { clearTimeout(timer); if (curBy === 'auto' && cur) hide(cur); }
-      else { idleAt = Date.now() - IDLE + 800; schedule(900); }
+    fxBtns = cards.map(function (c) { return c.b; }); fxLang();
+    var W = 0, H = 0, cw = 0, ch = 0;
+    function measure() {
+      W = stage.clientWidth; H = stage.clientHeight; cw = Math.round(Math.min(W * .146, 96)); ch = Math.round(cw * 1.5); LAB = W < 420 ? 30 : 36;
+      stage.style.setProperty('--cw', cw + 'px'); stage.style.setProperty('--ch', ch + 'px');
+      var gx = (W - cw) / (COLS - 1), gy = (H - ch - LAB) / (ROWS - 1);
+      cards.forEach(function (c) { c.gx = cw / 2 + c.col * gx; c.gy = ch / 2 + c.row * gy; c.px = c.nx * W; c.py = c.ny * (H - LAB); c.key = ''; });
     }
-    shuffle(); idleAt = Date.now() - IDLE + 1400;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { setVisible(en[0].isIntersecting); }, { threshold: .25 }).observe(box);
-    document.addEventListener('visibilitychange', function () { setVisible(boxVisible()); });
-    schedule(2600);
+    var still = reduce.matches, tp = 0, ps = 0, scrollDirty = true, visible = true, raf = 0, last = 0, mx = -1, my = -1, sx = 0, sy = 0, spotOn = false, fine = matchMedia('(hover: hover) and (pointer: fine)');
+    var pinQ = matchMedia('(min-width: 900px) and (min-height: 640px)');
+    function readP() {
+      var v;
+      if (still) return 1;
+      if (pinQ.matches && pin) { var rr = hero.getBoundingClientRect(), run = hero.offsetHeight - pin.offsetHeight; v = run > 40 ? (65 - rr.top) / run : 0; }
+      else { var sr = stage.getBoundingClientRect(); v = (.8 - (sr.top + sr.height / 2) / innerHeight) / .38; }
+      return clamp(v);
+    }
+    function render(time) {
+      var busy = false, k;
+      cards.forEach(function (c) {
+        var t = clamp((ps - c.start) / .6), e = easeMove(t), h = c.hv, fl = Math.max(easeFlip(clamp((t - .3) / .42)), h), un = Math.max(clamp(t / .55), h);
+        var fa = (1 - Math.max(e, h)) * c.amp, x = lerp(c.px, c.gx, e), y = lerp(c.py, c.gy, e);
+        if (!still && fa > .01) { x += Math.sin(time * c.sp + c.ph) * fa; y += Math.cos(time * c.sp * .8 + c.ph * 1.7) * fa * 1.2; }
+        y -= Math.sin(Math.PI * t) * 9 * (1 - h) + h * ch * .06;
+        var rot = c.rot * (1 - easeMove(un)) + (still ? 0 : Math.sin(time * c.sp * .6 + c.ph) * .9 * (1 - e));
+        var sc = lerp(c.s0, 1, e); sc = lerp(sc, 1.08, h);
+        k = 'translate3d(' + (x - cw / 2).toFixed(1) + 'px,' + (y - ch / 2).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+        if (k !== c.key) { c.b.style.transform = k; c.key = k; }
+        k = 'perspective(700px) rotateY(' + (180 * fl).toFixed(1) + 'deg)';
+        if (k !== c.ckey) { c.card.style.transform = k; c.ckey = k; }
+        k = Math.max(h, clamp((t - .78) / .22)).toFixed(2);
+        if (k !== c.lk) { c.lab.style.opacity = k; c.lk = k; }
+        var z = h > .02 ? 100 : t > .02 ? 30 + c.L : 1 + c.L * 10;
+        if (z !== c.z) { c.b.style.zIndex = z; c.z = z; }
+      });
+    }
+    function frame(now) {
+      raf = 0; if (!visible) return;
+      var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+      if (scrollDirty) { tp = readP(); scrollDirty = false; }
+      var d = tp - ps; ps = Math.abs(d) < .0004 ? tp : ps + d * (1 - Math.exp(-dt * 9));
+      var kk = 1 - Math.exp(-dt * 13), busy = ps !== tp || (!still && ps < .999);
+      cards.forEach(function (c) { var dh = c.ht - c.hv; if (Math.abs(dh) > .002) { c.hv += dh * kk; busy = true; } else c.hv = c.ht; });
+      if (spot && spotOn) { sx += (mx - sx) * kk * .7; sy += (my - sy) * kk * .7; spot.style.transform = 'translate3d(' + (sx - 170).toFixed(1) + 'px,' + (sy - 170).toFixed(1) + 'px,0)'; busy = busy || Math.abs(mx - sx) + Math.abs(my - sy) > .5; }
+      render(now / 1000);
+      if (busy) kick();
+    }
+    function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+    function dirty() { scrollDirty = true; kick(); }
+    function setVisible(v) { visible = v && !document.hidden; if (visible) { last = 0; dirty(); } else if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function hover(c, on) { if (on) cards.forEach(function (o) { if (o !== c) o.ht = 0, o.b.classList.remove('is-on'); }); c.ht = on ? 1 : 0; c.b.classList.toggle('is-on', on); kick(); }
+    cards.forEach(function (c) {
+      var b = c.b;
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') hover(c, true); });
+      b.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') hover(c, false); });
+      b.addEventListener('focus', function () { hover(c, true); });
+      b.addEventListener('blur', function () { hover(c, false); });
+      b.addEventListener('click', function (e) { if (e.pointerType === 'mouse' || e.detail === 0) return; hover(c, !(c.ht === 1)); }); /* touch: tap toggles */
+    });
+    document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' && !e.target.closest('.fx-btn')) cards.forEach(function (c) { if (c.ht) hover(c, false); }); }, { passive: true });
+    stage.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || !fine.matches || still || !spot) return;
+      var rc = stage.getBoundingClientRect(); mx = e.clientX - rc.left; my = e.clientY - rc.top;
+      if (!spotOn) { spotOn = true; sx = mx; sy = my; spot.classList.add('on'); }
+      kick();
+    });
+    stage.addEventListener('pointerleave', function () { if (spot) { spotOn = false; spot.classList.remove('on'); } });
+    addEventListener('scroll', dirty, { passive: true });
+    addEventListener('resize', function () { measure(); dirty(); });
+    if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); dirty(); }).observe(stage);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { setVisible(en[0].isIntersecting); }, { rootMargin: '60px' }).observe(hero);
+    document.addEventListener('visibilitychange', function () { setVisible(true); });
+    (reduce.addEventListener ? reduce.addEventListener.bind(reduce, 'change') : reduce.addListener.bind(reduce))(function () { still = reduce.matches; cards.forEach(function (c) { c.ht = c.hv = 0; }); dirty(); });
+    measure(); if (still) ps = tp = 1; else { tp = readP(); ps = tp; }
+    render(0); kick();
   }
 
   /* ---------- how it works: three phases, auto-play while visible ---------- */
