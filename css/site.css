@@ -62,7 +62,9 @@ svg.i.fill { fill: currentColor; stroke: none; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-inline-end: auto; }
 .brand img { width: 34px; height: 34px; }
 .brand span { font: 500 17px/1 "Jost", var(--sans); letter-spacing: .2em; color: #fff; direction: ltr; }
-:root[lang="ar"] .brand span { font: 700 19px/1 var(--sans); letter-spacing: 0; }
+:root[lang="ar"] .brand span { display: none; }
+.brand-ar { display: none; height: 30px; width: auto; }
+:root[lang="ar"] .brand-ar { display: block; }
 .nav-links { display: flex; gap: 2px; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; padding: 8px 11px; border-radius: var(--control-radius); transition: color .16s var(--motion-ease), background-color .16s var(--motion-ease); }
 .nav-links a:hover { color: var(--ink); background: color-mix(in srgb, var(--raised) 70%, transparent); }
@@ -148,17 +150,16 @@ html:not(.js) .fx { display: none; }
   background: radial-gradient(ellipse at 22% 30%, color-mix(in srgb, var(--hot) 55%, transparent), transparent 60%), radial-gradient(ellipse at 80% 34%, color-mix(in srgb, var(--blue) 55%, transparent), transparent 60%), radial-gradient(ellipse at 50% 80%, color-mix(in srgb, var(--cool) 24%, transparent), transparent 62%); }
 .fx-stage { position: relative; z-index: 1; aspect-ratio: 1 / 1.14; }
 .fx-btn { position: absolute; left: 0; top: 0; width: var(--cw, 80px); height: var(--ch, 120px); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  pointer-events: none; outline: none; will-change: transform; animation: fx-in .9s var(--motion-ease) var(--e, 0ms) backwards; }
+  pointer-events: auto; outline: none; will-change: transform; animation: fx-in .9s var(--motion-ease) var(--e, 0ms) backwards; }
 @keyframes fx-in { from { opacity: 0; scale: .9; } }
 .fx-card { position: absolute; inset: 0; display: block; transform-style: preserve-3d; pointer-events: none; }
 .fx-face { position: absolute; inset: 0; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .fx-f { display: grid; place-items: center; pointer-events: none; }
 .fx-f::before { content: ""; position: absolute; left: 6%; right: 6%; top: 69%; height: 12%; background: radial-gradient(ellipse at 50% 40%, #000c, transparent 68%); pointer-events: none; }
-.fx-folder { position: relative; width: 88%; height: auto; aspect-ratio: 64 / 52; overflow: visible; pointer-events: auto; }
+.fx-folder { position: relative; width: 88%; height: auto; aspect-ratio: 64 / 52; overflow: visible; pointer-events: none; }
 .fx-f.l0 .fx-folder { opacity: .6; filter: blur(1.4px) saturate(.75); }
 .fx-f.l1 .fx-folder { opacity: .88; filter: blur(.45px) brightness(.94); }
-.fx-mess { position: absolute; left: 15%; right: 15%; top: 57%; max-height: 2.5em; overflow: hidden; font: 600 max(5.5px, calc(var(--cw, 80px) * .085))/1.25 Consolas, "SF Mono", Menlo, monospace; color: #6b4300; opacity: .78; text-align: left; direction: ltr; word-break: break-all; pointer-events: none; }
-.fx-f.l0 .fx-mess { display: none; }
+.fx-name { position: absolute; left: 50%; top: calc(50% + var(--cw, 80px) * .36 + 3px); width: calc(var(--cw, 80px) * 1.18); margin-left: calc(var(--cw, 80px) * -.59); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font: 500 max(7px, calc(var(--cw, 80px) * .105))/1.25 Consolas, "Segoe UI", "SF Mono", Menlo, monospace; color: var(--ink); text-align: center; direction: ltr; word-break: break-all; text-shadow: 0 1px 2px #000, 0 0 6px #000a; pointer-events: auto; }
 .fx-b { transform: rotateY(180deg); border-radius: var(--control-radius); overflow: hidden; background: var(--raised); border: 1px solid color-mix(in srgb, var(--white) 14%, var(--line));
   box-shadow: 0 14px 24px -12px #000, 0 2px 6px #0007; pointer-events: auto; transition: box-shadow .35s var(--motion-ease), border-color .35s var(--motion-ease); }
 .fx-b::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; height: 2px; background: var(--film-rule); opacity: 0; transform: scaleX(.35); transition: opacity .35s var(--motion-ease), transform .5s var(--motion-ease); }
@@ -166,7 +167,7 @@ html:not(.js) .fx { display: none; }
 .fx-btn.is-on .fx-b { border-color: color-mix(in srgb, var(--white) 34%, var(--line)); box-shadow: 0 22px 34px -14px #000, 0 0 36px -10px color-mix(in srgb, var(--cool) 46%, transparent), 0 0 26px -12px color-mix(in srgb, var(--hot) 52%, transparent); }
 .fx-btn.is-on .fx-b::after { opacity: .95; transform: none; }
 .fx-btn:focus-visible .fx-b { outline: 2px solid var(--cool); outline-offset: 3px; }
-.fx-lc { position: absolute; left: 50%; top: 100%; width: calc(var(--cw, 80px) * 1.5); margin-left: calc(var(--cw, 80px) * -.75); padding-block-start: 5px; text-align: center; opacity: 0; pointer-events: none; }
+.fx-lc { position: absolute; left: 50%; top: 100%; width: calc(var(--cw, 80px) * 1.5); margin-left: calc(var(--cw, 80px) * -.75); padding-block-start: 5px; text-align: center; opacity: 0; pointer-events: auto; }
 .fx-lc b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 650 clamp(9.5px, 2.35cqw, 12.5px)/1.25 var(--sans); color: var(--ink); text-shadow: 0 1px 2px #000; }
 .fx-lc small { display: block; font-size: clamp(9px, 2cqw, 11px); line-height: 1.2; color: var(--muted); font-variant-numeric: tabular-nums; }
 .fx-btn.is-on .fx-lc b { overflow: visible; text-overflow: clip; white-space: normal; }
@@ -363,7 +364,18 @@ footer::before { content: ""; position: absolute; inset-inline: 0; inset-block-s
 }
 @media (max-width: 400px) { .brand span { display: none; } }
 
+/* scroll-driven pinned sections (tour, how it works): JS picks the step from scroll progress */
+.js .scrolly { padding-block: 0; height: calc(100svh - 65px + var(--n) * 38svh); }
+.js .scrolly > .wrap { position: sticky; top: 65px; min-height: calc(100svh - 65px); display: flex; flex-direction: column; justify-content: center; padding-block: 18px; }
+.js .scrolly > .wrap > .head { margin-block-end: clamp(14px, 3svh, 28px); }
+.js #tour .tourframe { align-self: center; width: min(100%, calc((100svh - 65px - 290px) * 1.6)); }
+.js #tour .tabs { margin-block-end: clamp(10px, 2svh, 22px); }
+.js #tour .caption { margin-block-start: clamp(10px, 2svh, 22px); }
+@media (max-width: 899px) { .js .scrolly { height: calc(100svh - 65px + var(--n) * 24svh); } }
 @media (prefers-reduced-motion: reduce) {
+  .js .scrolly { height: auto; padding-block: clamp(64px, 9vw, 116px); }
+  .js .scrolly > .wrap { position: static; min-height: 0; display: block; padding-block: 0; }
+  .js #tour .tourframe { width: auto; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .001ms !important; transition-delay: 0s !important; animation-duration: .001ms !important; animation-delay: 0s !important; }
   .rv { opacity: 1; translate: none; }
