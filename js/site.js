@@ -21,7 +21,7 @@
     sub: 'برنامج مجاني لويندوز بيتعرّف على أفلامك، ويجيب البوستر والمعلومات والتقييم، ويرتّب الملفات في فولدرات نضيفة، ويساعدك تختار هتتفرج على إيه الليلة. بالعربي أو بالإنجليزي.',
     dl_win: 'حمّل لويندوز', view_gh: 'شوفه على GitHub',
     req_short: 'ويندوز 10 أو 11 · 64 بت · مجاني',
-    alt_hero: 'مكتبة أفلامك: بانر فيلم Dune: Part Two فوق شبكة بوسترات',
+    fx_alt: 'فولدرات تحميلات متلخبطة بتتحول لبوسترات أفلام نضيفة',
     how_h: 'بيشتغل إزاي', how_lead: 'تلات خطوات، ومفيش حاجة بتتحرك من غير موافقتك.',
     s1_t: 'اختار الفولدر', s1_d: 'اختار الفولدر اللي فيه أفلامك، حتى لو فولدر تحميلات متلخبط.',
     s2_t: 'بيتعرّف على أفلامك', s2_d: 'من أسامي زي <code>Dune.2021.1080p.WEB-DL.mkv</code> بيلاقي الفيلم والسنة الصح، ويضيف البوستر والنوع والمدة والقصة والتقييم.',
@@ -83,8 +83,7 @@
     fine: 'بوسترات الأفلام والصور اللي في اللقطات بتاعة أصحابها. أفلامك مشروع مستقل وملوش علاقة بـ Letterboxd أو IMDb أو Wikidata أو OpenSubtitles. خط Jost من Owen Earl، رخصة SIL Open Font.',
     page_title: 'أفلامك: فولدر أفلامك، بقى مكتبة بجد',
     page_desc: 'أفلامك برنامج مجاني لويندوز بيتعرّف على أفلامك، ويجيب البوستر والمعلومات والتقييم، ويرتّب الملفات في فولدرات نضيفة، ويساعدك تختار هتتفرج على إيه الليلة. بالعربي أو بالإنجليزي.',
-    ver_prefix: 'آخر إصدار',
-    shuffle: 'اخلطهم'
+    ver_prefix: 'آخر إصدار'
   };
   var EN_EXTRA = { page_title: document.title, page_desc: ($('meta[name="description"]') || {}).content || '', ver_prefix: 'Latest version', alt_duo_en: 'The library in the English interface', alt_duo_ar: 'The library in the Arabic interface',
     f9_t: '', f9_d: '' };
@@ -118,17 +117,16 @@
   EN.alt_tonight = "Tonight's pick suggesting three films";
   EN.alt_stats = 'Library stats: genres, decades and what you watched';
   EN.alt_settings = 'Appearance settings with themes and poster size';
-  EN.alt_hero = 'The Aflamak film library: a Dune: Part Two banner above a grid of posters';
+  EN.fx_alt = 'Messy download folders that turn into clean film posters';
   EN.demo_alt = 'Animated example: messy file names turn into clean film names with posters, then move into sections';
 
   var lang = 'en';
-  var version = null;
+  var FALLBACK = 'v1.21.6', version = FALLBACK;
 
   function t(k) { var d = lang === 'ar' ? AR : EN; return (k in d) ? d[k] : (EN[k] || ''); }
 
   function paintVersion() {
     var b = $('#ver'); if (!b) return;
-    if (!version) { b.hidden = true; return; }
     $('#ver-text').innerHTML = t('ver_prefix') + ' <bdi dir="ltr">' + version.replace(/[^0-9a-zA-Z.+-]/g, '') + '</bdi>';
     b.hidden = false;
   }
@@ -146,6 +144,7 @@
     var md = $('meta[name="description"]'); if (md) md.setAttribute('content', t('page_desc'));
     var feats = $('#feats'); if (feats) feats.setAttribute('data-count', lang === 'ar' ? '9' : '8');
     splitHero();
+    fxLang();
     paintVersion();
     setCaption(currentTab, true);
     if (persist) { try { localStorage.setItem(STORE, lang); } catch (e) {} }
@@ -175,135 +174,53 @@
     h.classList.add('split');
   }
 
-  /* ---------- hero: messy pile -> neat library, pointer light ---------- */
-  function heroField() {
-    var pf = $('#pf'), grid = $('#pf-grid'), spot = $('#pf-spot'), hero = $('#top'), btn = $('#pf-shuffle');
-    if (!pf || !grid || !hero) return;
-    var N = 24, items = [], cols = 0, rows = 0, W = 0, H = 0, geo = [], iw = 0, ih = 0, gap = 12;
-    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-    var visible = true, token = 0, timer = 0, raf = 0, active = false, first = true;
-    var tx = 0, ty = 0, sx = 0, sy = 0;
-    function src(i) { var k = ((i * 7) % N) + 1; return 'assets/img/hero/h' + (k < 10 ? '0' : '') + k + '.webp'; }
-
-    function layout() {
-      var w = pf.clientWidth, h = pf.clientHeight; if (!w || !h) return false;
-      var pw = w < 520 ? 80 : w < 900 ? 104 : 150, g = w < 520 ? 8 : 12;
-      var c = Math.max(3, Math.floor((w + g) / (pw + g)));
-      var cw = (w - g * (c - 1)) / c, r = Math.max(2, Math.ceil((h + g) / (cw * 1.5 + g)));
-      var changed = c !== cols || r !== rows || w !== W || h !== H;
-      cols = c; rows = r; W = w; H = h; iw = cw; ih = cw * 1.5; gap = g;
-      grid.style.setProperty('--c', c); grid.style.setProperty('--g', g + 'px');
-      while (items.length < c * r) {
-        var i = items.length, el = document.createElement('div'), im = new Image();
-        el.className = 'pf-i'; el.setAttribute('data-z', rnd() < .3 ? 0 : rnd() < .55 ? 1 : 2);
-        im.alt = ''; im.decoding = 'async'; im.draggable = false; im.src = src(i);
-        el.appendChild(im); grid.appendChild(el); items.push(el);
-      }
-      while (items.length > c * r) grid.removeChild(items.pop());
-      if (changed) { scatter(); delays(); measure(); }
-      return changed;
+  /* ---------- hero: messy download folders -> real library ---------- */
+  var fxBtns = [];
+  function fxLang() {
+    fxBtns.forEach(function (b) {
+      var ttl = b.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en'), year = $('small', b).textContent, messy = $('.fx-lm', b).textContent;
+      $('.fx-lc b', b).textContent = ttl;
+      b.setAttribute('aria-label', (lang === 'ar' ? 'فولدر ' : 'Folder ') + messy + (lang === 'ar' ? '، اضغط تشوف ' : ': show ') + ttl + ', ' + year);
+    });
+  }
+  function heroFx() {
+    var stage = $('#fx-stage'), box = $('#fx'); if (!stage) return;
+    fxBtns = $$('.fx-btn', stage); fxLang();
+    if (reduce.matches) return; /* CSS already shows the finished posters */
+    var cur = null, curBy = '', visible = true, timer = 0, idleAt = 0, order = [], oi = 0;
+    var IDLE = 3200, HOLD = 2800, GAP = 900;
+    function show(b, by) { if (cur && cur !== b) cur.classList.remove('is-on'); cur = b; curBy = by; b.classList.add('is-on'); }
+    function hide(b) { b.classList.remove('is-on'); if (cur === b) { cur = null; curBy = ''; } }
+    function shuffle() { order = fxBtns.map(function (_, i) { return i; }); for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; } oi = 0; }
+    function schedule(ms) { clearTimeout(timer); timer = setTimeout(step, ms); }
+    function step() {
+      if (!visible || document.hidden) return; /* resumes from setVisible */
+      if (curBy === 'user') { schedule(IDLE); return; }
+      var wait = IDLE - (Date.now() - idleAt);
+      if (wait > 0) { schedule(wait + 50); return; }
+      if (cur) { hide(cur); schedule(GAP); return; }
+      if (oi >= order.length) shuffle();
+      show(fxBtns[order[oi++]], 'auto'); schedule(HOLD);
     }
-    function measure() { geo = items.map(function (el) { return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 }; }); }
-    function scatter() {
-      var px = W / 2 + (Math.random() - .5) * W * .25, py = H * .46 + (Math.random() - .5) * H * .2;
-      var top = (H - rows * (ih + gap) + gap) / 2;
-      items.forEach(function (el, i) {
-        var cx = (i % cols + .5) * (iw + gap), cy = top + (Math.floor(i / cols) + .5) * (ih + gap);
-        if (doc.dir === 'rtl') cx = W - cx;
-        var rot = (6 + Math.random() * 22) * (Math.random() < .5 ? -1 : 1);
-        el.style.setProperty('--x', ((px - cx) * .72 + (Math.random() - .5) * 150).toFixed(0) + 'px');
-        el.style.setProperty('--y', ((py - cy) * .72 + (Math.random() - .5) * 120).toFixed(0) + 'px');
-        el.style.setProperty('--r', rot.toFixed(1) + 'deg');
-        el.style.setProperty('--ms', (.84 + Math.random() * .22).toFixed(2));
-      });
-    }
-    function delays() {
-      items.forEach(function (el, i) {
-        var c = i % cols, r = Math.floor(i / cols);
-        var t = (c / Math.max(1, cols - 1)) * .78 + (r / Math.max(1, rows - 1)) * .22;
-        el.style.setProperty('--d', Math.round(40 + Math.pow(t, .92) * 480 + Math.random() * 70) + 'ms');
-      });
-    }
-    function settle() {
-      clearTimeout(timer);
-      var mine = ++token;
-      delays(); pf.classList.remove('is-messy');
-      timer = setTimeout(function () { if (mine === token) { pf.classList.remove('is-run'); pf.classList.add('is-ready'); } }, 1500);
-    }
-    function shuffle() {
-      if (reduce.matches) return;
-      clearTimeout(timer); var mine = ++token;
-      scatter(); pf.style.setProperty('--k', '.55'); pf.classList.add('is-messy', 'is-run');
-      timer = setTimeout(function () { if (mine === token) settle(); }, 430);
-    }
-
-    /* pointer light: rAF-throttled, desktop mice only */
-    function paint() {
-      raf = 0;
-      if (!active || !visible) { clear(); return; }
-      var r = pf.getBoundingClientRect(), gx = tx - r.left, gy = ty - r.top;
-      if (first) { sx = gx; sy = gy; first = false; }
-      sx += (gx - sx) * .22; sy += (gy - sy) * .22;
-      spot.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0)';
-      var R = Math.max(220, iw * 2.2);
-      for (var i = 0; i < items.length; i++) {
-        var gp = geo[i]; if (!gp) continue;
-        var dx = sx - gp.x, dy = sy - gp.y, d = Math.sqrt(dx * dx + dy * dy);
-        var lit = d < R ? Math.pow(1 - d / R, 2) * .62 : 0;
-        if (Math.abs(gx - gp.x) < iw / 2 && Math.abs(gy - gp.y) < ih / 2) lit = 1;
-        apply(items[i], lit);
-      }
-      if (Math.abs(gx - sx) > .4 || Math.abs(gy - sy) > .4) raf = requestAnimationFrame(paint);
-    }
-    function apply(el, lit) {
-      var q = Math.round(lit * 40);
-      if (el._q === q) return; el._q = q;
-      if (!q) { el.style.opacity = ''; el.style.scale = ''; return; }
-      var z = +el.getAttribute('data-z'), o = z === 0 ? .4 : z === 1 ? .3 : .22, s = z === 0 ? 1 : z === 1 ? .96 : .92;
-      el.style.opacity = Math.min(.92, o + lit * .5).toFixed(2);
-      el.style.scale = (s + lit * .04).toFixed(3);
-    }
-    function clear() { pf.classList.remove('has-ptr'); items.forEach(function (el) { el._q = 0; el.style.opacity = ''; el.style.scale = ''; }); first = true; }
-    function kick() { if (!raf) raf = requestAnimationFrame(paint); }
-    function onMove(e) {
-      if (e.pointerType === 'touch' || reduce.matches || !visible) return;
-      tx = e.clientX; ty = e.clientY;
-      if (!active) { active = true; pf.classList.add('has-ptr'); }
-      kick();
-    }
-    function onLeave() { active = false; if (raf) cancelAnimationFrame(raf); raf = 0; clear(); }
+    function user(b, on) { idleAt = Date.now(); if (on) show(b, 'user'); else hide(b); schedule(IDLE + 400); }
+    fxBtns.forEach(function (b) {
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') user(b, true); });
+      b.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') user(b, false); });
+      b.addEventListener('focus', function () { user(b, true); });
+      b.addEventListener('blur', function () { user(b, false); });
+      /* touch: tap toggles */
+      b.addEventListener('click', function () { if (b.classList.contains('is-on') && curBy === 'user' && !b.matches(':hover, :focus')) user(b, false); else if (!b.classList.contains('is-on') || curBy !== 'user') user(b, true); });
+    });
+    function boxVisible() { var r = box.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
     function setVisible(v) {
       visible = v && !document.hidden;
-      pf.classList.toggle('is-paused', !visible);
-      if (!visible) onLeave();
+      if (!visible) { clearTimeout(timer); if (curBy === 'auto' && cur) hide(cur); }
+      else { idleAt = Date.now() - IDLE + 800; schedule(900); }
     }
-
-    /* build, wait for the thumbnails, then play the wave once */
-    layout();
-    if (reduce.matches) { pf.classList.add('is-ready', 'is-in'); }
-    else {
-      pf.classList.add('is-messy', 'is-run');
-      var done = false;
-      var go = function () { if (done) return; done = true; requestAnimationFrame(function () { pf.classList.add('is-in'); setTimeout(settle, 260); }); };
-      Promise.all($$('img', grid).map(function (im) { return im.decode ? im.decode().catch(function () {}) : Promise.resolve(); })).then(go);
-      setTimeout(go, 900);
-    }
-    if (btn) {
-      btn.hidden = reduce.matches; btn.addEventListener('click', shuffle);
-      if (reduce.addEventListener) reduce.addEventListener('change', function () { btn.hidden = reduce.matches; if (reduce.matches) { pf.classList.remove('is-messy'); onLeave(); } });
-    }
-    if (fine.matches) {
-      hero.addEventListener('pointermove', onMove, { passive: true });
-      hero.addEventListener('pointerleave', onLeave);
-      window.addEventListener('scroll', function () { if (active) kick(); }, { passive: true });
-    }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { setVisible(en[0].isIntersecting); }, { threshold: 0 }).observe(hero);
-    document.addEventListener('visibilitychange', function () { setVisible(!document.hidden); });
-    if ('ResizeObserver' in window) {
-      var rq = 0;
-      new ResizeObserver(function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; layout(); }); }).observe(pf);
-    } else window.addEventListener('resize', layout);
+    shuffle(); idleAt = Date.now() - IDLE + 1400;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { setVisible(en[0].isIntersecting); }, { threshold: .25 }).observe(box);
+    document.addEventListener('visibilitychange', function () { setVisible(boxVisible()); });
+    schedule(2600);
   }
 
   /* ---------- how it works: three phases, auto-play while visible ---------- */
@@ -383,21 +300,23 @@
     });
   }
 
-  /* ---------- version badge (GitHub API, cached for the session, silent on failure) ---------- */
+  /* ---------- version badge: fallback text is in the HTML, the live GitHub release replaces it ---------- */
+  function cmp(a, b) {
+    var x = String(a).replace(/^v/i, '').split('.'), y = String(b).replace(/^v/i, '').split('.');
+    for (var i = 0; i < 4; i++) { var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0); if (d) return d; }
+    return 0;
+  }
   function fetchVersion() {
-    var key = 'aflamak-site-ver';
-    try { var c = sessionStorage.getItem(key); if (c) { version = c; paintVersion(); return; } } catch (e) {}
     if (!('fetch' in window)) return;
+    var key = 'aflamak-site-ver', ok = /^v?\d+(\.\d+){1,3}([-+.][0-9A-Za-z.]+)?$/;
+    function use(v) { v = String(v || '').trim(); if (!ok.test(v)) return false; version = /^v/i.test(v) ? v : 'v' + v; paintVersion(); return true; }
+    /* a cached value is only a quick first paint (10 min, never older than the fallback); the network answer always wins */
+    try { var c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 6e5 && cmp(c.v, FALLBACK) >= 0) use(c.v); } catch (e) {}
     var ctl = ('AbortController' in window) ? new AbortController() : null;
-    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
-    fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { cache: 'no-cache', headers: { Accept: 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then(function (j) {
-        var v = String((j && j.tag_name) || '').trim(); if (!v) return;
-        version = /^v/i.test(v) ? v : 'v' + v;
-        try { sessionStorage.setItem(key, version); } catch (e) {}
-        paintVersion();
-      })
+      .then(function (j) { if (j && use(j.tag_name)) { try { sessionStorage.setItem(key, JSON.stringify({ v: version, t: Date.now() })); } catch (e) {} } })
       .catch(function () {})
       .then(function () { clearTimeout(to); });
   }
@@ -408,7 +327,7 @@
     try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') want = q; else { var s = localStorage.getItem(STORE); if (s === 'ar' || s === 'en') want = s; } } catch (e) {}
     $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
     setLang(want, false);
-    reveal(); heroField(); how(); tour(); faq(); fetchVersion();
+    reveal(); heroFx(); how(); tour(); faq(); fetchVersion();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
