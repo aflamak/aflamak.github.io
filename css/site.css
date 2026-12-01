@@ -110,7 +110,7 @@ html:not(.js) .rv { opacity: 1; translate: none; }
 .lockup { display: inline-grid; justify-items: end; gap: 6px; margin-block-end: 28px; }
 .lockup img { width: 132px; height: auto; mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent), linear-gradient(0deg, transparent, #000 10% 90%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
 .lockup span { display: none; font: 500 15px/1 "Jost", var(--sans); letter-spacing: .24em; text-indent: 0; margin-inline-end: -.24em; color: #fff; direction: ltr; }
-:root[lang="en"] .lockup span { display: block; }
+:root[lang="en"] .lockup span { display: block; justify-self: end; width: max-content; margin-inline-start: auto; }
 .hero h1 { font-size: clamp(2.2rem, 7.4vw, 3.6rem); max-width: 22ch; text-wrap: balance; text-shadow: 0 0 18px color-mix(in srgb, var(--white) 14%, transparent), 1px 0 color-mix(in srgb, var(--hot) 30%, transparent), -1px 0 color-mix(in srgb, var(--cool) 30%, transparent); }
 :root[lang="ar"] .hero h1 { max-width: 18ch; }
 .hero .lead { max-width: 560px; }
@@ -121,7 +121,7 @@ html:not(.js) .rv { opacity: 1; translate: none; }
 @media (min-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; }
   .hero-copy { justify-items: start; text-align: start; }
-  .lockup { justify-items: start; }
+  .lockup { justify-items: end; justify-self: start; }
   .lockup span { text-indent: 0; }
   .hero h1 { font-size: clamp(2.6rem, 4.3vw, 3.9rem); }
   .hero .lead { margin-inline: 0; text-align: start; }
