@@ -63,8 +63,8 @@ svg.i.fill { fill: currentColor; stroke: none; }
 .brand img { width: 34px; height: 34px; }
 .brand span { font: 500 17px/1 "Jost", var(--sans); letter-spacing: .2em; color: #fff; direction: ltr; }
 :root[lang="ar"] .brand span { display: none; }
-.brand-ar { display: none; height: 30px; width: auto; }
-:root[lang="ar"] .brand-ar { display: block; }
+.brand img.brand-ar { display: none; height: 30px; width: auto; }
+:root[lang="ar"] .brand img.brand-ar { display: block; }
 .nav-links { display: flex; gap: 2px; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; padding: 8px 11px; border-radius: var(--control-radius); transition: color .16s var(--motion-ease), background-color .16s var(--motion-ease); }
 .nav-links a:hover { color: var(--ink); background: color-mix(in srgb, var(--raised) 70%, transparent); }
