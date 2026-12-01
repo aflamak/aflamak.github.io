@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aflamak: your movies folder, turned into a real library</title>
+<meta name="description" content="Aflamak is a free Windows app that recognizes your films, adds posters, info and ratings, sorts the files into clean folders, and helps you pick what to watch tonight. English or Arabic.">
+<meta name="theme-color" content="#08080c">
+<link rel="canonical" href="https://aflamak.github.io/">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aflamak">
+<meta property="og:title" content="Aflamak: your movies folder, turned into a real library">
+<meta property="og:description" content="A free Windows app that recognizes your films, adds posters and ratings, and sorts them into clean folders.">
+<meta property="og:url" content="https://aflamak.github.io/">
+<meta property="og:image" content="https://aflamak.github.io/assets/img/en-hero.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="The Aflamak film library with a Dune: Part Two banner and a grid of posters">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aflamak: your movies folder, turned into a real library">
+<meta name="twitter:description" content="A free Windows app that recognizes your films, adds posters and ratings, and sorts them into clean folders.">
+<meta name="twitter:image" content="https://aflamak.github.io/assets/img/en-hero.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aflamak","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://aflamak.github.io/","downloadUrl":"https://github.com/A7MAD17400/aflamak/releases/latest/download/Aflamak-Setup-Windows-x64.exe","inLanguage":["en","ar"]}</script>
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__aflamakReady)document.documentElement.classList.remove('js')},4000);</script>
+</head>
+<body>
+<a class="skip" href="#main" data-k="skip">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h3M7 15h5M14 11h3M15 15h2"/></symbol>
+    <symbol id="i-cast" viewBox="0 0 24 24"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4M3 20h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.6 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.4zM11.5 12.5H21V21l-9.5-1.4z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Aflamak"><img src="assets/brand-mark.webp" width="34" height="34" alt=""><span data-k="brand">Aflamak</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how" data-k="nav_how">How it works</a>
+      <a href="#features" data-k="nav_features">Features</a>
+      <a href="#tour" data-k="nav_tour">Tour</a>
+      <a href="#privacy" data-k="nav_privacy">Privacy</a>
+      <a href="#faq" data-k="nav_faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false" lang="ar">عربي</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://github.com/A7MAD17400/aflamak/releases/latest/download/Aflamak-Setup-Windows-x64.exe" data-k-attr="aria-label:download_win"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span class="t-long" data-k="nav_download">Download</span></a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= hero ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="pf" id="pf" aria-hidden="true"><div class="pf-grid" id="pf-grid"></div><div class="pf-spot" id="pf-spot"></div><div class="pf-veil"></div></div>
+      <button type="button" class="pf-shuffle" id="pf-shuffle" hidden><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span data-k="shuffle">Shuffle</span></button>
+      <div class="lockup"><img src="assets/brand-wordmark.webp" width="132" height="48" alt="أفلامك" data-k-attr="alt:logo_alt"><span aria-hidden="true">Aflamak</span></div>
+      <p class="kicker" data-k="kicker">Free for Windows</p>
+      <h1 data-k="h1">Your movies folder, turned into a real library</h1>
+      <p class="lead" data-k="sub">A free Windows app that recognizes your films, brings in posters, info and ratings, sorts the files into clean folders, and helps you decide what to watch tonight. In English or Arabic.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" id="dl-main" href="https://github.com/A7MAD17400/aflamak/releases/latest/download/Aflamak-Setup-Windows-x64.exe"><svg class="i fill" aria-hidden="true"><use href="#i-windows"/></svg><span data-k="dl_win">Download for Windows</span></a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/A7MAD17400/aflamak"><svg class="i fill" aria-hidden="true"><use href="#i-github"/></svg><span data-k="view_gh">View on GitHub</span></a>
+      </div>
+      <div class="meta">
+        <span class="badge" id="ver" hidden><i></i><span id="ver-text"></span></span>
+        <span data-k="req_short">Windows 10 or 11 · 64-bit · Free</span>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="frame" id="frame">
+        <img data-shot="hero" src="assets/img/en-hero.webp" width="1920" height="1080" alt="The Aflamak film library: a Dune: Part Two banner above a grid of posters" data-k-attr="alt:alt_hero" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= how it works ================= -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="how_h">How it works</h2>
+      <p class="lead" data-k="how_lead">Three steps, and nothing moves without your OK.</p>
+    </div>
+    <div class="how" id="how-box">
+      <div class="steps rv" role="group" aria-label="Steps">
+        <button type="button" class="step" data-step="0" aria-pressed="true"><span class="num">1</span><span><strong data-k="s1_t">Choose your folder</strong><small data-k="s1_d">Point Aflamak at the folder where your films are, even a messy downloads folder.</small></span><span class="bar"></span></button>
+        <button type="button" class="step" data-step="1" aria-pressed="false"><span class="num">2</span><span><strong data-k="s2_t">It recognizes your films</strong><small data-k="s2_d">From names like <code>Dune.2021.1080p.WEB-DL.mkv</code> it finds the right film and year, then adds the poster, genres, runtime, synopsis and rating.</small></span><span class="bar"></span></button>
+        <button type="button" class="step" data-step="2" aria-pressed="false"><span class="num">3</span><span><strong data-k="s3_t">It sorts them</strong><small data-k="s3_d">You see the full plan first. Films go into clean folders with clean names, and every move can be undone.</small></span><span class="bar"></span></button>
+      </div>
+      <div class="demo rv" id="demo" data-phase="0" style="--i:2" role="img" aria-label="Animated example: messy file names turn into clean film names with posters, then move into sections" data-k-attr="aria-label:demo_alt">
+        <div class="demo-bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="crumb" aria-hidden="true">
+            <span class="c-dl"><svg class="i"><use href="#i-folder"/></svg><span data-k="demo_dl">Downloads</span></span>
+            <span class="c-lib"><svg class="i"><use href="#i-film"/></svg><span data-k="demo_lib">Your library</span></span>
+          </div>
+        </div>
+        <div class="rows" aria-hidden="true">
+          <i class="scan"></i>
+          <div class="row" style="--r:0">
+            <div class="pos"><svg class="i"><use href="#i-film"/></svg><img src="assets/img/p-inception.webp" width="120" height="180" alt="" loading="lazy"></div>
+            <div class="names"><div class="messy">Inception.2010.1080p.BluRay.x264-YIFY.mkv</div><div class="clean"><b>Inception (2010).mkv</b><small><em>★ 4.24</em> · Action · Sci-Fi · 148 min</small></div></div>
+            <span class="tag"><svg class="i"><use href="#i-folder"/></svg><span data-k="sec_world">English &amp; World</span></span>
+          </div>
+          <div class="row" style="--r:1">
+            <div class="pos"><svg class="i"><use href="#i-film"/></svg><img src="assets/img/p-spirited-away.webp" width="120" height="180" alt="" loading="lazy"></div>
+            <div class="names"><div class="messy">[Ghibli-Fans] Sen to Chihiro no Kamikakushi (2001) [BD 1080p].mkv</div><div class="clean"><b>Spirited Away (2001).mkv</b><small><em>★ 4.43</em> · Animation · Fantasy · 125 min</small></div></div>
+            <span class="tag"><svg class="i"><use href="#i-folder"/></svg><span data-k="sec_anime">Anime</span></span>
+          </div>
+          <div class="row" style="--r:2">
+            <div class="pos"><svg class="i"><use href="#i-film"/></svg><img src="assets/img/p-dune-part-two.webp" width="120" height="180" alt="" loading="lazy"></div>
+            <div class="names"><div class="messy">Dune.Part.Two.2024.1080p.WEB-DL.DDP5.1-FLUX.mkv</div><div class="clean"><b>Dune: Part Two (2024).mkv</b><small><em>★ 4.38</em> · Action · Adventure · 166 min</small></div></div>
+            <span class="tag"><svg class="i"><use href="#i-folder"/></svg><span data-k="sec_world2">English &amp; World</span></span>
+          </div>
+          <div class="row" style="--r:3">
+            <div class="pos"><svg class="i"><use href="#i-film"/></svg><img src="assets/img/p-parasite.webp" width="120" height="180" alt="" loading="lazy"></div>
+            <div class="names"><div class="messy">Parasite.2019.KOREAN.1080p.BluRay.x264-YTS.MX.mkv</div><div class="clean"><b>Parasite (2019).mkv</b><small><em>★ 4.52</em> · Drama · Thriller · 132 min</small></div></div>
+            <span class="tag"><svg class="i"><use href="#i-folder"/></svg><span data-k="sec_asia">Korean &amp; Asian</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= features ================= -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="feat_h">Everything your film folder was missing</h2>
+    </div>
+    <div class="feats" id="feats" data-count="8">
+      <article class="card rv" style="--i:0"><div class="ico"><svg class="i"><use href="#i-search"/></svg></div><h3 data-k="f1_t">Knows your films</h3><p data-k="f1_d">Finds the right film and year, even from names like <code>Dune.2021.1080p.WEB-DL.mkv</code>, then adds the poster, info and rating.</p></article>
+      <article class="card rv" style="--i:1"><div class="ico"><svg class="i"><use href="#i-folder"/></svg></div><h3 data-k="f2_t">Tidies up for you</h3><p data-k="f2_d">Sorts your films into folders by language and type, with clean names. You approve the plan first, and every move can be undone.</p></article>
+      <article class="card rv" style="--i:2"><div class="ico"><svg class="i"><use href="#i-star"/></svg></div><h3 data-k="f3_t">Letterboxd ratings</h3><p data-k="f3_d">Letterboxd ratings across your whole library, even for brand-new releases.</p></article>
+      <article class="card rv" style="--i:3"><div class="ico"><svg class="i"><use href="#i-sliders"/></svg></div><h3 data-k="f4_t">Pick something fast</h3><p data-k="f4_d">Filter by genre, language, year, length or stars, or let Tonight's pick choose for you.</p></article>
+      <article class="card rv" style="--i:4"><div class="ico"><svg class="i"><use href="#i-play"/></svg></div><h3 data-k="f5_t">Continue watching</h3><p data-k="f5_d">Play in VLC and pick up right where you stopped.</p></article>
+      <article class="card rv" style="--i:5"><div class="ico"><svg class="i"><use href="#i-cc"/></svg></div><h3 data-k="f6_t">Subtitles</h3><p data-k="f6_d">Uses the subtitles next to your films, and finds more with a free OpenSubtitles key.</p></article>
+      <article class="card rv" style="--i:6"><div class="ico"><svg class="i"><use href="#i-cast"/></svg></div><h3 data-k="f7_t">Watch on another device</h3><p data-k="f7_d">Stream a film and its subtitles to any device on your Wi-Fi.</p></article>
+      <article class="card rv" style="--i:7"><div class="ico"><svg class="i"><use href="#i-chart"/></svg></div><h3 data-k="f8_t">Lists, stats and backup</h3><p data-k="f8_d">Make your own lists, see stats about your library, find duplicates and back up everything.</p></article>
+      <article class="card rv" style="--i:8" data-only="ar"><div class="ico"><svg class="i"><use href="#i-text"/></svg></div><h3 data-k="f9_t"></h3><p data-k="f9_d"></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= tour ================= -->
+<section class="sec" id="tour">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="tour_h">See it in action</h2>
+      <p class="lead" data-k="tour_lead">A quick look around the app.</p>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="Screens" id="tabs">
+      <button class="tab" role="tab" id="tab-library" aria-selected="true" aria-controls="tourpanel" data-tab="library" data-k="tab_library">Library</button>
+      <button class="tab" role="tab" id="tab-film" aria-selected="false" aria-controls="tourpanel" data-tab="film" tabindex="-1" data-k="tab_film">Film page</button>
+      <button class="tab" role="tab" id="tab-context" aria-selected="false" aria-controls="tourpanel" data-tab="context" tabindex="-1" data-k="tab_context">Right-click</button>
+      <button class="tab" role="tab" id="tab-filters" aria-selected="false" aria-controls="tourpanel" data-tab="filters" tabindex="-1" data-k="tab_filters">Filters &amp; stars</button>
+      <button class="tab" role="tab" id="tab-tonight" aria-selected="false" aria-controls="tourpanel" data-tab="tonight" tabindex="-1" data-k="tab_tonight">Tonight</button>
+      <button class="tab" role="tab" id="tab-stats" aria-selected="false" aria-controls="tourpanel" data-tab="stats" tabindex="-1" data-k="tab_stats">Stats</button>
+      <button class="tab" role="tab" id="tab-settings" aria-selected="false" aria-controls="tourpanel" data-tab="settings" tabindex="-1" data-k="tab_settings">Settings</button>
+    </div>
+    <div class="tourframe rv" id="tourpanel" role="tabpanel" aria-labelledby="tab-library" style="--i:1">
+      <div class="shots">
+        <img class="shot on" data-shot="library" src="assets/img/en-library.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_library" loading="lazy" decoding="async">
+        <img class="shot" data-shot="film" src="assets/img/en-film.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_film" loading="lazy" decoding="async">
+        <img class="shot" data-shot="context" src="assets/img/en-context.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_context" loading="lazy" decoding="async">
+        <img class="shot" data-shot="filters" src="assets/img/en-filters.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_filters" loading="lazy" decoding="async">
+        <img class="shot" data-shot="tonight" src="assets/img/en-tonight.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_tonight" loading="lazy" decoding="async">
+        <img class="shot" data-shot="stats" src="assets/img/en-stats.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_stats" loading="lazy" decoding="async">
+        <img class="shot" data-shot="settings" src="assets/img/en-settings.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_settings" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="caption" id="caption" aria-live="polite"><h3 id="cap-t" data-k="cap_library_t">Your whole library at a glance</h3><p id="cap-d" data-k="cap_library_d">Every film as a poster, with a banner for what's new. Pick a section in the sidebar, or press Ctrl K to search.</p></div>
+  </div>
+</section>
+
+<!-- ================= languages ================= -->
+<section class="sec" id="languages">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="lang_h">Speaks English and Arabic</h2>
+      <p class="lead" data-k="lang_lead">Choose your language in the installer and switch any time in Settings. Every screen has a full right-to-left Arabic version with the same look.</p>
+    </div>
+    <div class="duo">
+      <figure class="rv"><figcaption>English</figcaption><div class="tourframe"><img data-shot-fixed="en-library" src="assets/img/en-library.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_duo_en" loading="lazy" decoding="async"></div></figure>
+      <figure class="rv" style="--i:1"><figcaption lang="ar">العربية</figcaption><div class="tourframe"><img data-shot-fixed="ar-library" src="assets/img/ar-library.webp" width="1440" height="900" alt="" data-k-attr="alt:alt_duo_ar" loading="lazy" decoding="async"></div></figure>
+    </div>
+    <p class="note rv" data-k="lang_note">A short tour greets you the first time you open the app.</p>
+  </div>
+</section>
+
+<!-- ================= privacy ================= -->
+<section class="sec" id="privacy">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="priv_h">Private by design</h2>
+      <p class="lead" data-k="priv_lead">No account, no tracking, no cloud copy of your library.</p>
+    </div>
+    <div class="three">
+      <article class="card rv" style="--i:0"><div class="ico"><svg class="i"><use href="#i-pc"/></svg></div><h3 data-k="p1_t">Stays on your PC</h3><p data-k="p1_d">Your library, lists, watch progress and settings stay on your computer.</p></article>
+      <article class="card rv" style="--i:1"><div class="ico"><svg class="i"><use href="#i-lock"/></svg></div><h3 data-k="p2_t">Encrypted key</h3><p data-k="p2_d">Your OpenSubtitles key, if you add one, is stored encrypted on your computer.</p></article>
+      <article class="card rv" style="--i:2"><div class="ico"><svg class="i"><use href="#i-shield"/></svg></div><h3 data-k="p3_t">Online only when needed</h3><p data-k="p3_d">Aflamak goes online only to look up films (info, posters, ratings, subtitles) and to check for updates.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= download ================= -->
+<section class="sec" id="download">
+  <div class="wrap">
+    <div class="dl rv">
+      <div>
+        <h2 data-k="dl_h">Get Aflamak</h2>
+        <ol>
+          <li><span data-k="dl1">Run the installer and choose English or Arabic.</span></li>
+          <li><span data-k="dl2">Click <strong>Choose your films folder</strong> and pick the folder where your films are.</span></li>
+          <li><span data-k="dl3">Keep <strong>organize</strong> on to tidy the files (you will see a preview first), or turn it off to just browse your folder as it is.</span></li>
+        </ol>
+        <div class="cta" style="justify-content:flex-start">
+          <a class="btn btn-primary btn-lg" href="https://github.com/A7MAD17400/aflamak/releases/latest/download/Aflamak-Setup-Windows-x64.exe"><svg class="i fill" aria-hidden="true"><use href="#i-windows"/></svg><span data-k="dl_win2">Download for Windows (64-bit)</span></a>
+        </div>
+        <p class="upd" style="margin-block-start:16px" data-k="upd">To update, close Aflamak completely (also from the tray next to the clock) and install the new version over it. Your library and settings stay.</p>
+      </div>
+      <div class="dl-side">
+        <ul class="reqs">
+          <li><svg class="i"><use href="#i-check"/></svg><span data-k="req1">Windows 10 or 11, 64-bit.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span data-k="req2"><a class="link" href="https://www.videolan.org/vlc/">VLC</a> is recommended: it makes subtitles and continue-watching work best.</span></li>
+        </ul>
+        <div class="warn" data-k="warn"><strong>About the Windows warning.</strong> The installer isn't code-signed yet, so Windows may show "Windows protected your PC" or "Unknown publisher". Click <strong>More info</strong>, then <strong>Run anyway</strong>. Only download it from this page or the GitHub releases page. If Windows Security names a threat or quarantines the file, don't run it, and tell us in <a class="link" href="https://github.com/A7MAD17400/aflamak/issues">Issues</a>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= faq ================= -->
+<section class="sec" id="faq" style="padding-block-start:0">
+  <div class="wrap">
+    <div class="head rv"><h2 data-k="faq_h">Questions</h2></div>
+    <div class="faq" id="faqlist">
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1"><span data-k="q1">Will it move or delete my files?</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p data-k="a1">It only moves films after you approve the plan, and every move can be undone from the Activity log. It never deletes your files. Empty folders left after sorting are removed, and duplicates go to the Recycle Bin only if you ask.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span data-k="q2">A film was recognized wrongly.</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p data-k="a2">Open it and pick the right match from the suggestions.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3"><span data-k="q3">A film is in the wrong folder.</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p data-k="a3">Right-click it and choose <b>Move to another section</b>. Its subtitles move with it.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4"><span data-k="q4">Can I just browse without sorting?</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p data-k="a4">Yes. Turn organize off when you add your folder.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5"><span data-k="q5">Where is my data?</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p data-k="a5">In your Windows user folder (AppData). Uninstalling keeps it, so reinstalling brings everything back.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6"><span data-k="q6">Found a bug or have an idea?</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p data-k="a6"><a class="link" href="https://github.com/A7MAD17400/aflamak/issues/new">Open an issue</a>, or use <b>Report a problem</b> in the app.</p></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brandline"><img src="assets/brand-mark.webp" width="34" height="34" alt=""><strong data-k="brand">Aflamak</strong></div>
+        <p style="margin:0;max-width:34ch" data-k="foot_about">A free Windows app that turns a folder of films into a real library.</p>
+      </div>
+      <div>
+        <h4 data-k="foot_links">Links</h4>
+        <ul>
+          <li><a href="https://github.com/A7MAD17400/aflamak" data-k="l_gh">GitHub</a></li>
+          <li><a href="https://github.com/A7MAD17400/aflamak/releases/latest" data-k="l_rel">Latest release</a></li>
+          <li><a href="https://github.com/A7MAD17400/aflamak/issues" data-k="l_issues">Report a problem or share an idea</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-k="foot_credits">Credits</h4>
+        <ul>
+          <li data-k="c1">Letterboxd ratings: a public dataset by Titouan Mokrani (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>), plus ratings for new releases from <a href="https://letterboxd.com">Letterboxd</a>.</li>
+          <li data-k="c2">Film info from IMDb and Cinemeta, extra details from <a href="https://www.wikidata.org">Wikidata</a>.</li>
+          <li data-k="c3">Subtitles via <a href="https://www.opensubtitles.com">OpenSubtitles</a>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine" data-k="fine">Film posters and artwork shown in the screenshots belong to their respective owners. Aflamak is an independent project and is not affiliated with Letterboxd, IMDb, Wikidata or OpenSubtitles. Jost font by Owen Earl, SIL Open Font License.</p>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>
