@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أفلامك: برنامج مجاني لترتيب وتنظيم الأفلام على ويندوز</title>
+<base href="/">
+<meta name="description" content="أفلامك برنامج مجاني لويندوز بيرتّب وينظّم الأفلام اللي على جهازك: بيتعرّف على كل فيلم، ويجيب البوستر والمعلومات وتقييم Letterboxd، ويقسّم الملفات في فولدرات نضيفة، ويساعدك تختار تتفرج على إيه. بالعربي والإنجليزي.">
+<meta name="theme-color" content="#08080c">
+<meta name="google-site-verification" content="G08htcaINXYKjHL-gqzhpLNgiPnqxRWZFeqONW-odNY" />
+<link rel="canonical" href="https://aflamak.github.io/ar/">
+<link rel="alternate" hreflang="en" href="https://aflamak.github.io/">
+<link rel="alternate" hreflang="ar" href="https://aflamak.github.io/ar/">
+<link rel="alternate" hreflang="x-default" href="https://aflamak.github.io/">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aflamak">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="أفلامك: برنامج مجاني لترتيب وتنظيم الأفلام على ويندوز">
+<meta property="og:description" content="أفلامك برنامج مجاني لويندوز بيرتّب وينظّم الأفلام اللي على جهازك: بيتعرّف على كل فيلم، ويجيب البوستر والمعلومات وتقييم Letterboxd، ويقسّم الملفات في فولدرات نضيفة، ويساعدك تختار تتفرج على إيه. بالعربي والإنجليزي.">
+<meta property="og:url" content="https://aflamak.github.io/ar/">
+<meta property="og:image" content="https://aflamak.github.io/assets/img/ar-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="مكتبة أفلامك بالعربي: بانر وشبكة بوسترات">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أفلامك: برنامج مجاني لترتيب وتنظيم الأفلام على ويندوز">
+<meta name="twitter:description" content="أفلامك برنامج مجاني لويندوز بيرتّب وينظّم الأفلام اللي على جهازك: بيتعرّف على كل فيلم، ويجيب البوستر والمعلومات وتقييم Letterboxd، ويقسّم الملفات في فولدرات نضيفة، ويساعدك تختار تتفرج على إيه. بالعربي والإنجليزي.">
+<meta name="twitter:image" content="https://aflamak.github.io/assets/img/ar-hero.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aflamak","alternateName":"أفلامك","description":"A free Windows app that organizes your movie files: it recognizes each film, adds posters, info and Letterboxd ratings, and sorts the files into clean folders.","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://aflamak.github.io/","downloadUrl":"https://github.com/A7MAD17400/aflamak/releases/latest/download/Aflamak-Setup-Windows-x64.exe","image":"https://aflamak.github.io/assets/img/en-hero.png","screenshot":"https://aflamak.github.io/assets/img/en-library.webp","inLanguage":["en","ar"],"isAccessibleForFree":true,"author":{"@type":"Person","name":"Ahmed Ragab","url":"https://linktr.ee/ahmed_ragab2"},"sameAs":["https://github.com/A7MAD17400/aflamak"]}</script>
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=20261204010000">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash||location.hash==='#top')window.scrollTo(0,0);document.documentElement.classList.add('js');setTimeout(function(){if(!window.__aflamakReady)document.documentElement.classList.remove('js')},4000);</script>
+</head>
+<body>
+<a class="skip" href="#main" data-k="skip">روح للمحتوى</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h3M7 15h5M14 11h3M15 15h2"/></symbol>
+    <symbol id="i-cast" viewBox="0 0 24 24"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4M3 20h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3.5 3.5h8v8h-8zM12.5 3.5h8v8h-8zM3.5 12.5h8v8h-8zM12.5 12.5h8v8h-8z"/></symbol>
+    <symbol id="i-wfolder" viewBox="0 0 64 52"><defs><linearGradient id="wf-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dc9c1b"/><stop offset="1" stop-color="#b57808"/></linearGradient><linearGradient id="wf-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe896"/><stop offset=".42" stop-color="#fdc944"/><stop offset="1" stop-color="#f0a720"/></linearGradient><linearGradient id="wf-sheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e4dfd0"/></linearGradient><linearGradient id="wf-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#7a4a00" stop-opacity="0"/><stop offset="1" stop-color="#7a4a00" stop-opacity=".3"/></linearGradient></defs><path d="M3 8a5 5 0 0 1 5-5h14.6a5 5 0 0 1 3.5 1.45L30 8.4h26a5 5 0 0 1 5 5V44a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="url(#wf-back)"/><rect x="8" y="10" width="48" height="26" rx="2" fill="#cdc7b5" transform="rotate(-1.6 32 23)"/><rect x="8" y="12" width="48" height="26" rx="2" fill="url(#wf-sheet)"/><path d="M13 19h30M13 24h21" stroke="#cdc6b2" stroke-width="2" stroke-linecap="round"/><path id="wf-fp" d="M3 19.5a5 5 0 0 1 5-5h48a5 5 0 0 1 5 5V44a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="url(#wf-front)"/><path d="M3 19.5a5 5 0 0 1 5-5h48a5 5 0 0 1 5 5V44a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="url(#wf-shade)"/><path d="M8.4 15.4h47.2" stroke="#fff" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></symbol>
+    <symbol id="i-kick" viewBox="0 0 24 24"><path d="M4.5 3.5h5v5h2v-2.5h2.5v-2.5h5.5v6h-2.5v2.5h-2.5v2h2.5v2.5h2.5v6h-5.5v-2.5h-2.5v-2.5h-2v5h-5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-twitch" viewBox="0 0 24 24"><path d="M5.5 3.5 4 7v12.5h4.5V22h2.5l2.5-2.5h3.5l4.5-4.5V3.5z"/><path d="M11 8.5v4M15.5 8.5v4"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M8.6 5.8A14 14 0 0 1 12 5.4c1.2 0 2.3.1 3.4.4l.6-1 2.7.9c1.9 2.8 2.9 5.9 2.7 9.5a13 13 0 0 1-4.6 2.5l-1.1-1.8M8.6 5.8 8 4.8l-2.7.9C3.4 8.5 2.4 11.6 2.6 15.2a13 13 0 0 0 4.6 2.5l1.1-1.8M7.6 15.7c2.9 1.4 5.9 1.4 8.8 0"/><circle cx="9.2" cy="11.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.8" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.7 2.3 4.5 5 4.7"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 21v-7.5h2.8l.5-3.4h-3.3V8.2c0-1 .4-1.6 1.6-1.6h1.8V3.7a20 20 0 0 0-2.7-.2c-2.6 0-4.3 1.6-4.3 4.4v2.2H8v3.4h2.9V21"/></symbol>
+    <symbol id="i-lbxd" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="3.6"/><circle cx="12" cy="12" r="3.6"/><circle cx="18.5" cy="12" r="3.6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.8-2.8a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.8 2.8a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.6c0 6.2-8.5 11.1-8.5 11.1z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.4 2.7l2.2 3.3c1.2 1.8 2.4 3 4.4 3H21M18 13l3 3-3 3M3 17h3.5c1.4 0 2.4-.5 3.3-1.4M13.2 8.4c.9-.9 1.9-1.4 3.3-1.4H21M18 4l3 3-3 3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <span class="progress" aria-hidden="true"></span>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Aflamak"><img src="assets/brand-mark.webp" width="34" height="34" alt=""><span data-k="brand">أفلامك</span><img class="brand-ar" src="assets/brand-wordmark.webp" width="132" height="48" alt=""></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#tour" data-k="nav_tour">جولة</a>
+      <a href="#how" data-k="nav_how">بيشتغل إزاي</a>
+      <a href="#features" data-k="nav_features">المميزات</a>
+      <a href="#privacy" data-k="nav_privacy">الخصوصية</a>
+      <a href="#play" data-k="nav_play">جرّبه</a>
+      <a href="#about" data-k="nav_about">عنّي</a>
+      <a href="#faq" data-k="nav_faq">أسئلة</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="true" lang="ar">عربي</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://github.com/A7MAD17400/aflamak/releases/latest/download/Aflamak-Setup-Windows-x64.exe" data-k-attr="aria-label:download_win" aria-label="حمّل أفلامك لويندوز"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span class="t-long" data-k="nav_download">حمّل</span></a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= hero ================= -->
+<section class="hero" id="top">
+ <div class="hero-pin">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="lockup"><img src="assets/brand-wordmark.webp" width="132" height="48" alt="أفلامك" data-k-attr="alt:logo_alt"><span aria-hidden="true">Aflamak</span></div>
+      <h1 data-k="h1">فولدر أفلامك، بقى مكتبة بجد</h1>
+      <p class="lead" data-k="sub">برنامج مجاني لويندوز بيتعرّف على أفلامك، ويجيب البوستر والمعلومات والتقييم، ويرتّب الملفات في فولدرات نضيفة، ويساعدك تختار هتتفرج على إيه الليلة. بالعربي أو بالإنجليزي.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg btn-dl" id="dl-main" href="https://github.com/A7MAD17400/aflamak/releases/latest/download/Aflamak-Setup-Windows-x64.exe"><svg class="i fill" aria-hidden="true"><use href="#i-windows"/></svg><span data-k="dl_win">حمّل لويندوز</span></a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/A7MAD17400/aflamak"><svg class="i fill" aria-hidden="true"><use href="#i-github"/></svg><span data-k="view_gh">شوفه على GitHub</span></a>
+      </div>
+      <div class="meta">
+        <span class="badge" id="ver"><i></i><span id="ver-text">Latest version v1.21.6</span></span>
+        <span data-k="req_short">ويندوز 10 أو 11 · 64 بت · مجاني</span>
+      </div>
+    </div>
+    <div class="fx" id="fx">
+      <div class="fx-stage" id="fx-stage" role="group" aria-label="فولدرات تحميلات متلخبطة بتتحول لبوسترات أفلام نضيفة" data-k-attr="aria-label:fx_alt"></div>
+      <p class="fx-hint" aria-hidden="true"><span class="fx-hint-dot"></span><span data-k="fx_hint">امسك فولدر وارميه، أو عدّي عليه تشوف الفيلم</span></p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= tour ================= -->
+<section class="sec scrolly" id="tour" style="--n:7">
+  <div class="wrap">
+    <h2 class="sr-only" data-k="tour_h">شوفه شغّال</h2>
+    <div class="tabs rv" role="tablist" aria-label="Screens" id="tabs">
+      <button class="tab" role="tab" id="tab-library" aria-selected="true" aria-controls="tourpanel" data-tab="library" data-k="tab_library">المكتبة</button>
+      <button class="tab" role="tab" id="tab-film" aria-selected="false" aria-controls="tourpanel" data-tab="film" tabindex="-1" data-k="tab_film">صفحة الفيلم</button>
+      <button class="tab" role="tab" id="tab-context" aria-selected="false" aria-controls="tourpanel" data-tab="context" tabindex="-1" data-k="tab_context">كليك يمين</button>
+      <button class="tab" role="tab" id="tab-filters" aria-selected="false" aria-controls="tourpanel" data-tab="filters" tabindex="-1" data-k="tab_filters">الفلاتر والنجوم</button>
+      <button class="tab" role="tab" id="tab-tonight" aria-selected="false" aria-controls="tourpanel" data-tab="tonight" tabindex="-1" data-k="tab_tonight">سهرة الليلة</button>
+      <button class="tab" role="tab" id="tab-stats" aria-selected="false" aria-controls="tourpanel" data-tab="stats" tabindex="-1" data-k="tab_stats">الإحصائيات</button>
+      <button class="tab" role="tab" id="tab-settings" aria-selected="false" aria-controls="tourpanel" data-tab="settings" tabindex="-1" data-k="tab_settings">الإعدادات</button>
+    </div>
+    <div class="tourframe rv" id="tourpanel" role="tabpanel" aria-labelledby="tab-library" style="--i:1">
+      <div class="shots">
+        <img class="shot on" data-shot="library" src="assets/img/en-library.webp" width="1440" height="900" alt="مكتبة أفلامك بالعربي: بانر وشبكة بوسترات" data-k-attr="alt:alt_library" loading="lazy" decoding="async">
+        <img class="shot" data-shot="film" src="assets/img/en-film.webp" width="1440" height="900" alt="صفحة فيلم Dune: Part Two فيها القصة والتقييم وزرار استكمال" data-k-attr="alt:alt_film" loading="lazy" decoding="async">
+        <img class="shot" data-shot="context" src="assets/img/en-context.webp" width="1440" height="900" alt="قايمة الكليك اليمين على فيلم: شغّله، علّم إنك اتفرجت عليه، ضيفه لقايمة، انقله لقسم تاني" data-k-attr="alt:alt_context" loading="lazy" decoding="async">
+        <img class="shot" data-shot="filters" src="assets/img/en-filters.webp" width="1440" height="900" alt="فلتر النجوم مفتوح فوق شبكة الأفلام" data-k-attr="alt:alt_filters" loading="lazy" decoding="async">
+        <img class="shot" data-shot="tonight" src="assets/img/en-tonight.webp" width="1440" height="900" alt="شاشة سهرة الليلة بتقترح أفلام" data-k-attr="alt:alt_tonight" loading="lazy" decoding="async">
+        <img class="shot" data-shot="stats" src="assets/img/en-stats.webp" width="1440" height="900" alt="إحصائيات المكتبة: النوع والعقود والمشاهدة" data-k-attr="alt:alt_stats" loading="lazy" decoding="async">
+        <img class="shot" data-shot="settings" src="assets/img/en-settings.webp" width="1440" height="900" alt="إعدادات الشكل: الثيمات وحجم البوستر" data-k-attr="alt:alt_settings" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="caption" id="caption" aria-live="polite"><h3 id="cap-t" data-k="cap_library_t">مكتبتك كلها قدامك</h3><p id="cap-d" data-k="cap_library_d">كل فيلم بالبوستر بتاعه، وبانر بيتغيّر بالأفلام الجديدة. اختار القسم من القايمة الجانبية، أو دوّر بـ Ctrl K.</p></div>
+  </div>
+</section>
+
+<!-- ================= how it works ================= -->
+<section class="sec scrolly" id="how" style="--n:3">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="how_h">بيشتغل إزاي</h2>
+      <p class="lead" data-k="how_lead">تلات خطوات، ومفيش حاجة بتتحرك من غير موافقتك.</p>
+    </div>
+    <div class="how" id="how-box">
+      <div class="steps rv" role="group" aria-label="Steps">
+        <button type="button" class="step" data-step="0" aria-pressed="true"><span class="num">1</span><span><strong data-k="s1_t">اختار الفولدر</strong><small data-k="s1_d">اختار الفولدر اللي فيه أفلامك، حتى لو فولدر تحميلات متلخبط.</small></span><span class="bar"></span></button>
+        <button type="button" class="step" data-step="1" aria-pressed="false"><span class="num">2</span><span><strong data-k="s2_t">بيتعرّف على أفلامك</strong><small data-k="s2_d">من أسامي زي <code>Dune.2021.1080p.WEB-DL.mkv</code> بيلاقي الفيلم والسنة الصح، ويضيف البوستر والنوع والمدة والقصة والتقييم.</small></span><span class="bar"></span></button>
+        <button type="button" class="step" data-step="2" aria-pressed="false"><span class="num">3</span><span><strong data-k="s3_t">بيرتّبهم</strong><small data-k="s3_d">بتشوف الخطة كلها الأول. الأفلام بتتنقل لفولدرات نضيفة بأسامي نضيفة، وأي نقل تقدر ترجّعه.</small></span><span class="bar"></span></button>
+      </div>
+      <div class="demo rv" id="demo" data-phase="0" style="--i:2" role="img" aria-label="مثال متحرك: أسامي ملفات متلخبطة بتبقى أسامي أفلام نضيفة بالبوستر، وبعدين بتتنقل للأقسام" data-k-attr="aria-label:demo_alt">
+        <div class="demo-bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="crumb" aria-hidden="true">
+            <span class="c-dl"><svg class="i"><use href="#i-folder"/></svg><span data-k="demo_dl">التحميلات</span></span>
+            <span class="c-lib"><svg class="i"><use href="#i-film"/></svg><span data-k="demo_lib">مكتبتك</span></span>
+          </div>
+        </div>
+        <div class="rows" aria-hidden="true">
+          <i class="scan"></i>
+          <div class="row" style="--r:0">
+            <div class="pos"><svg class="i"><use href="#i-film"/></svg><img src="assets/img/p-inception.webp" width="120" height="180" alt="" loading="lazy"></div>
+            <div class="names"><div class="messy">Inception.2010.1080p.BluRay.x264-YIFY.mkv</div><div class="clean"><b>Inception (2010).mkv</b><small><em>★ 4.24</em> · Action · Sci-Fi · 148 min</small></div></div>
+            <span class="tag"><svg class="i"><use href="#i-folder"/></svg><span data-k="sec_world">إنجليزي وعالمي</span></span>
+          </div>
+          <div class="row" style="--r:1">
+            <div class="pos"><svg class="i"><use href="#i-film"/></svg><img src="assets/img/p-spirited-away.webp" width="120" height="180" alt="" loading="lazy"></div>
+            <div class="names"><div class="messy">[Ghibli-Fans] Sen to Chihiro no Kamikakushi (2001) [BD 1080p].mkv</div><div class="clean"><b>Spirited Away (2001).mkv</b><small><em>★ 4.43</em> · Animation · Fantasy · 125 min</small></div></div>
+            <span class="tag"><svg class="i"><use href="#i-folder"/></svg><span data-k="sec_anime">أنمي</span></span>
+          </div>
+          <div class="row" style="--r:2">
+            <div class="pos"><svg class="i"><use href="#i-film"/></svg><img src="assets/img/p-dune-part-two.webp" width="120" height="180" alt="" loading="lazy"></div>
+            <div class="names"><div class="messy">Dune.Part.Two.2024.1080p.WEB-DL.DDP5.1-FLUX.mkv</div><div class="clean"><b>Dune: Part Two (2024).mkv</b><small><em>★ 4.38</em> · Action · Adventure · 166 min</small></div></div>
+            <span class="tag"><svg class="i"><use href="#i-folder"/></svg><span data-k="sec_world2">إنجليزي وعالمي</span></span>
+          </div>
+          <div class="row" style="--r:3">
+            <div class="pos"><svg class="i"><use href="#i-film"/></svg><img src="assets/img/p-parasite.webp" width="120" height="180" alt="" loading="lazy"></div>
+            <div class="names"><div class="messy">Parasite.2019.KOREAN.1080p.BluRay.x264-YTS.MX.mkv</div><div class="clean"><b>Parasite (2019).mkv</b><small><em>★ 4.52</em> · Drama · Thriller · 132 min</small></div></div>
+            <span class="tag"><svg class="i"><use href="#i-folder"/></svg><span data-k="sec_asia">كوري وآسيوي</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= features ================= -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="feat_h">كل اللي كان ناقص فولدر أفلامك</h2>
+    </div>
+    <div class="feats-play">
+      <article class="card card-play rv" style="--i:0"><div class="ico"><svg class="i"><use href="#i-sliders"/></svg></div><h3 data-k="f4_t">فلاتر لكل حاجة</h3><p data-k="f4_d">فلتر بالقسم والنوع واللغة والسنة والمدة والنجوم. جرّب اتنين منهم هنا:</p>
+        <div class="w-filter" id="w-filter">
+          <div class="w-chips" role="group" data-k-attr="aria-label:w_sec_label" aria-label="القسم"><button type="button" data-sec="all" aria-pressed="true"><span data-k="w_all">الكل</span></button><button type="button" data-sec="w" aria-pressed="false"><span data-k="sec_world">إنجليزي وعالمي</span></button><button type="button" data-sec="n" aria-pressed="false"><span data-k="sec_anim">أنيميشن</span></button><button type="button" data-sec="a" aria-pressed="false"><span data-k="sec_anime">أنمي</span></button></div>
+          <div class="w-rate-row"><input type="range" id="w-rate-in" min="3.6" max="4.5" step="0.1" value="3.6" data-k-attr="aria-label:w_rate_label" aria-label="أقل تقييم"><output id="w-rate-out" dir="ltr">3.6★</output></div>
+          <div class="w-strip" id="w-rate-strip"></div>
+          <p class="w-note" id="w-rate-count" aria-live="polite"></p>
+        </div></article>
+      <article class="card card-play rv" style="--i:1"><div class="ico"><svg class="i"><use href="#i-moon"/></svg></div><h3 data-k="tn_t">سهرة الليلة</h3><p data-k="tn_d">مش عارف تتفرج على إيه؟ بيختار لك فيلم من أفلامك.</p>
+        <div class="w-pick" id="w-pick"><div class="w-pick-stage" id="w-pick-stage"></div><div class="w-pick-foot"><p class="w-note" id="w-pick-name" dir="ltr" aria-live="polite"></p><button type="button" class="btn btn-ghost btn-sm" id="w-pick-btn"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span data-k="w_pick">اختارلي</span></button></div></div></article>
+      <article class="card card-play rv" style="--i:2"><div class="ico"><svg class="i"><use href="#i-play"/></svg></div><h3 data-k="f5_t">استكمل</h3><p data-k="f5_d">شغّل في VLC وكمّل من نفس المكان اللي وقفت عنده.</p>
+        <div class="w-resume" id="w-resume"><div class="w-screen"><img src="assets/img/hero/h01.webp" width="140" height="210" alt="" loading="lazy"><div class="w-screen-over"><strong dir="ltr">Interstellar</strong><span class="w-resume-btn"><svg class="i fill" aria-hidden="true"><use href="#i-play"/></svg><span id="w-resume-t"></span></span></div></div><div class="w-bar" id="w-bar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="169" aria-valuenow="72" data-k-attr="aria-label:w_resume_label" aria-label="وقفت فين"><i id="w-bar-fill"></i><b id="w-bar-knob"></b></div></div></article>
+    </div>
+    <div class="feats" id="feats" data-count="6">
+      <article class="card rv" style="--i:0"><div class="ico"><svg class="i"><use href="#i-search"/></svg></div><h3 data-k="f1_t">بيعرف أفلامك</h3><p data-k="f1_d">بيلاقي الفيلم والسنة الصح حتى من أسامي زي <code>Dune.2021.1080p.WEB-DL.mkv</code>، وبعدين يضيف البوستر والمعلومات والتقييم.</p></article>
+      <article class="card rv" style="--i:1"><div class="ico"><svg class="i"><use href="#i-folder"/></svg></div><h3 data-k="f2_t">بيرتّب لك</h3><p data-k="f2_d">بيقسّم أفلامك في فولدرات حسب اللغة والنوع، بأسامي نضيفة. بتوافق على الخطة الأول، وأي نقل تقدر ترجّعه.</p></article>
+      <article class="card rv" style="--i:2"><div class="ico"><svg class="i"><use href="#i-star"/></svg></div><h3 data-k="f3_t">تقييمات Letterboxd</h3><p data-k="f3_d">تقييمات Letterboxd لمكتبتك كلها، حتى الأفلام اللي لسه نازلة جديد.</p></article>
+      <article class="card rv" style="--i:3"><div class="ico"><svg class="i"><use href="#i-cc"/></svg></div><h3 data-k="f6_t">الترجمة</h3><p data-k="f6_d">بيستخدم الترجمات اللي جنب أفلامك، ويدوّر على غيرها بمفتاح OpenSubtitles المجاني.</p></article>
+      <article class="card rv" style="--i:4"><div class="ico"><svg class="i"><use href="#i-cast"/></svg></div><h3 data-k="f7_t">اتفرج على جهاز تاني</h3><p data-k="f7_d">ابعت الفيلم وترجمته لأي جهاز على نفس الواي فاي.</p></article>
+      <article class="card rv" style="--i:5"><div class="ico"><svg class="i"><use href="#i-chart"/></svg></div><h3 data-k="f8_t">قوايم وإحصائيات ونسخة احتياطية</h3><p data-k="f8_d">اعمل قوايمك الخاصة، وشوف إحصائيات مكتبتك، ولاقي المتكرر، واحفظ نسخة احتياطية من كل حاجة.</p></article>
+      <article class="card rv" style="--i:6" data-only="ar"><div class="ico"><svg class="i"><use href="#i-text"/></svg></div><h3 data-k="f9_t">الأفلام العربي بأساميها العربي</h3><p data-k="f9_d">في البرنامج وعلى الهارد، والبحث بيلاقيها بالعربي أو الإنجليزي.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= languages ================= -->
+<section class="sec" id="languages">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="lang_h">بالعربي وبالإنجليزي</h2>
+      <p class="lead" data-k="lang_lead">اختار اللغة وانت بتسطّب وغيّرها في أي وقت من الإعدادات. كل شاشة ليها نسخة عربي كاملة من اليمين للشمال، بنفس الشكل.</p>
+    </div>
+    <div class="duo rv" id="duo">
+      <div class="tourframe duo-frame" dir="ltr">
+        <img src="assets/img/en-library.webp" width="1440" height="900" alt="المكتبة بالواجهة الإنجليزي" data-k-attr="alt:alt_duo_en" loading="lazy" decoding="async">
+        <div class="duo-ar"><img src="assets/img/ar-library.webp" width="1440" height="900" alt="المكتبة بالواجهة العربي" data-k-attr="alt:alt_duo_ar" loading="lazy" decoding="async"></div>
+        <span class="duo-cap duo-cap-en">English</span><span class="duo-cap duo-cap-ar" lang="ar">العربية</span>
+        <div class="duo-handle" id="duo-handle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-k-attr="aria-label:duo_label" aria-label="قارن الواجهة العربي بالإنجليزي"><span class="duo-knob"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+      </div>
+    </div>
+    <p class="note rv" data-k="lang_note">وأول ما تفتح البرنامج فيه جولة قصيرة تعرّفك عليه.</p>
+  </div>
+</section>
+
+<!-- ================= privacy ================= -->
+<section class="sec" id="privacy">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="priv_h">خصوصيتك محفوظة</h2>
+      <p class="lead" data-k="priv_lead">من غير حسابات، ومن غير تتبّع، ومن غير نسخة من مكتبتك على النت.</p>
+    </div>
+    <div class="three">
+      <article class="card rv" style="--i:0"><div class="ico"><svg class="i"><use href="#i-pc"/></svg></div><h3 data-k="p1_t">على جهازك</h3><p data-k="p1_d">مكتبتك وقوايمك ومكان ما وقفت في كل فيلم وإعداداتك، كلها بتفضل على جهازك.</p></article>
+      <article class="card rv" style="--i:1"><div class="ico"><svg class="i"><use href="#i-lock"/></svg></div><h3 data-k="p2_t">مفتاح متشفّر</h3><p data-k="p2_d">مفتاح OpenSubtitles لو ضفته بيتحفظ متشفّر على جهازك.</p></article>
+      <article class="card rv" style="--i:2"><div class="ico"><svg class="i"><use href="#i-shield"/></svg></div><h3 data-k="p3_t">النت بس عند الحاجة</h3><p data-k="p3_d">البرنامج بيدخل على النت بس عشان يجيب بيانات الأفلام (المعلومات والبوسترات والتقييمات والترجمة) ويشوف لو فيه تحديث.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= try it ================= -->
+<section class="sec" id="play">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow" data-k="play_eye">جرّبه بنفسك</p>
+      <h2 data-k="play_h">شوف بيقرا الأسامي المتلخبطة إزاي</h2>
+      <p class="lead" data-k="play_lead">دوس على أي ملف من التحميلات دي، وشوف أفلامك بيطلّع منه اسم الفيلم وسنته، وبيحطه في أنهي فولدر.</p>
+    </div>
+    <div class="play rv" style="--i:1">
+      <div class="play-files">
+        <div class="play-files-head"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span data-k="demo_dl">التحميلات</span></div>
+        <ul class="play-list" id="play-list"></ul>
+      </div>
+      <div class="play-out" id="play-out" aria-live="polite">
+        <div class="play-raw" id="play-raw" dir="ltr"></div>
+        <div class="play-poster" id="play-poster"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg><img alt="" id="play-img" hidden></div>
+        <div class="play-info">
+          <p class="play-status" id="play-status"></p>
+          <h3 class="play-title" id="play-title" dir="ltr"></h3>
+          <div class="play-junk" id="play-junk" dir="ltr"></div>
+          <div class="play-path" id="play-path"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= download ================= -->
+<section class="sec" id="download">
+  <div class="wrap">
+    <div class="dl rv">
+      <div>
+        <h2 data-k="dl_h">حمّل أفلامك</h2>
+        <ol>
+          <li><span data-k="dl1">شغّل المثبّت واختار عربي أو إنجليزي.</span></li>
+          <li><span data-k="dl2">دوس <strong>اختار فولدر أفلامك</strong> واختار الفولدر اللي فيه أفلامك.</span></li>
+          <li><span data-k="dl3">سيب <strong>الترتيب</strong> شغال لو عايز ملفاتك تترتّب (هتشوف معاينة الأول)، أو اقفله لو عايز تتصفح الفولدر زي ما هو.</span></li>
+        </ol>
+        <div class="cta" style="justify-content:flex-start">
+          <a class="btn btn-primary btn-lg btn-dl" href="https://github.com/A7MAD17400/aflamak/releases/latest/download/Aflamak-Setup-Windows-x64.exe"><svg class="i fill" aria-hidden="true"><use href="#i-windows"/></svg><span data-k="dl_win2">حمّل لويندوز (64 بت)</span></a>
+        </div>
+        <p class="upd" style="margin-block-start:16px" data-k="upd">أفلامك بيحدّث نفسه: بينزّل النسخة الجديدة في الخلفية ويطلب منك تعيد تشغيله. ولو نسختك 1.21 أو أقدم، سطّب النسخة الجديدة فوقها مرة واحدة. ومكتبتك وإعداداتك بتفضل زي ما هي.</p>
+      </div>
+      <div class="dl-side">
+        <ul class="reqs">
+          <li><svg class="i"><use href="#i-check"/></svg><span data-k="req1">ويندوز 10 أو 11، 64 بت.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span data-k="req2">يُفضّل تنزّل <a class="link" href="https://www.videolan.org/vlc/">VLC</a>، معاه الترجمة والاستكمال بيشتغلوا أحسن.</span></li>
+        </ul>
+        <div class="warn" data-k="warn"><strong>عن تحذير ويندوز.</strong> المثبّت لسه مش موقّع رقميًا، فممكن ويندوز يقولك "Windows protected your PC" أو "Unknown publisher". دوس <strong>More info</strong> وبعدين <strong>Run anyway</strong>. ونزّله من الصفحة دي أو من صفحة الإصدارات على GitHub بس. ولو <strong>Windows Security</strong> كتب اسم فيروس أو عزل الملف، ما تشغّلوش، وابعتلنا الرسالة في <a class="link" href="https://github.com/A7MAD17400/aflamak/issues">Issues</a>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= about ================= -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 data-k="about_h">عنّي</h2>
+      <p class="lead" data-k="about_lead">أنا أحمد، اللي عمل أفلامك. وبعمل كمان محتوى عن الجيمنج والأفلام.</p>
+    </div>
+    <div class="support rv">
+      <div class="sup-part">
+        <div class="sup-ico"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></div>
+        <h2 data-k="sup_h">عجبك أفلامك؟</h2>
+        <p data-k="sup_d">البرنامج مجاني. لو حابب تدعمني عشان أكمّل تطويره، تقدر تبعت أي مبلغ على PayPal.</p>
+        <a class="btn btn-lg btn-pay" href="https://paypal.me/whiteline1" target="_blank" rel="noopener"><span data-k="sup_btn">ادعمني على PayPal</span></a>
+      </div>
+      <div class="sup-part">
+        <div class="sup-ico"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></div>
+        <h2 data-k="fol_h">تابعني</h2>
+        <p data-k="fol_d">بنزّل محتوى جيمنج وأفلام. تابعني لو حابب.</p>
+        <div class="soc-group">
+          <p class="soc-label" data-k="fol_gaming">جيمنج</p>
+          <div class="socials">
+            <a class="soc soc-main" href="https://www.instagram.com/ahmed.rg.1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg><span>Instagram</span></a>
+            <a class="soc" href="https://www.youtube.com/@Ahmed.RG1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube</span></a>
+            <a class="soc" href="https://www.tiktok.com/@ahmed.rg.1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></a>
+            <a class="soc" href="https://kick.com/ahmedrg1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-kick"/></svg><span>Kick</span></a>
+            <a class="soc" href="https://www.twitch.tv/ahmedragab04" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-twitch"/></svg><span>Twitch</span></a>
+            <a class="soc" href="https://discord.gg/559wHSDfma" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-discord"/></svg><span>Discord</span></a>
+          </div>
+        </div>
+        <div class="soc-group">
+          <p class="soc-label" data-k="fol_movies">أفلام</p>
+          <div class="socials">
+            <a class="soc" href="https://www.instagram.com/ahmed.rm.1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg><span>Instagram</span></a>
+            <a class="soc" href="https://www.tiktok.com/@ahmed.rm.1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></a>
+            <a class="soc" href="https://www.facebook.com/MoviesCommunityy" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg><span>Facebook</span></a>
+            <a class="soc" href="https://letterboxd.com/Ahmed__Ragab/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-lbxd"/></svg><span>Letterboxd</span></a>
+          </div>
+        </div>
+        <a class="soc soc-all" href="https://linktr.ee/ahmed_ragab2" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span data-k="fol_all">كل لينكاتي</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= faq ================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head rv"><h2 data-k="faq_h">أسئلة شائعة</h2></div>
+    <div class="faq" id="faqlist">
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1"><span data-k="q1">هيحرّك أو يمسح ملفاتي؟</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p data-k="a1">مبيحرّكش أي فيلم إلا لما توافق على الخطة، وأي نقل تقدر ترجّعه من سجل العمليات. ومبيمسحش ملفاتك أبدًا. الفولدرات اللي بتفضى بعد الترتيب بس هي اللي بتتشال، والمتكرر بيروح سلة المهملات لو انت طلبت ده بس.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span data-k="q2">فيلم اتعرّف غلط.</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p data-k="a2">افتحه واختار الفيلم الصح من الاقتراحات.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3"><span data-k="q3">فيلم في فولدر غلط.</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p data-k="a3">دوس عليه كليك يمين واختار <b>انقل لقسم تاني</b>، وترجماته هتتنقل معاه.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4"><span data-k="q4">أقدر أتصفح من غير ترتيب؟</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p data-k="a4">أيوه، اقفل الترتيب وانت بتضيف الفولدر.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5"><span data-k="q5">بياناتي فين؟</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p data-k="a5">في فولدر المستخدم بتاعك على ويندوز (AppData). لو شلت البرنامج بتفضل موجودة، ولما تسطّبه تاني كل حاجة بترجع.</p></div></div></div>
+      <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6"><span data-k="q6">لقيت مشكلة أو عندك فكرة؟</span><svg class="i"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p data-k="a6"><a class="link" href="https://github.com/A7MAD17400/aflamak/issues/new">ابعتها هنا</a>، أو من <b>بلّغ عن مشكلة</b> جوه البرنامج.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brandline"><img src="assets/brand-mark.webp" width="34" height="34" alt=""><strong data-k="brand">أفلامك</strong></div>
+        <p style="margin:0;max-width:34ch" data-k="foot_about">برنامج مجاني لويندوز بيحوّل فولدر الأفلام لمكتبة بجد.</p>
+      </div>
+      <div>
+        <h4 data-k="foot_links">روابط</h4>
+        <ul>
+          <li><a href="https://github.com/A7MAD17400/aflamak" data-k="l_gh">GitHub</a></li>
+          <li><a href="https://github.com/A7MAD17400/aflamak/releases/latest" data-k="l_rel">آخر إصدار</a></li>
+          <li><a href="https://github.com/A7MAD17400/aflamak/issues" data-k="l_issues">بلّغ عن مشكلة أو ابعت فكرة</a></li>
+          <li><a href="https://linktr.ee/ahmed_ragab2" target="_blank" rel="noopener" data-k="l_me">عمله أحمد رجب</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-k="foot_credits">المصادر</h4>
+        <ul>
+          <li data-k="c1">تقييمات Letterboxd: بيانات منشورة من Titouan Mokrani (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)، وتقييمات الأفلام الجديدة من <a href="https://letterboxd.com">Letterboxd</a>.</li>
+          <li data-k="c2">معلومات الأفلام من IMDb و Cinemeta، وتفاصيل إضافية والأسامي العربي من <a href="https://www.wikidata.org">Wikidata</a>.</li>
+          <li data-k="c3">الترجمة من <a href="https://www.opensubtitles.com">OpenSubtitles</a>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine" data-k="fine">بوسترات الأفلام والصور اللي في اللقطات بتاعة أصحابها. أفلامك مشروع مستقل وملوش علاقة بـ Letterboxd أو IMDb أو Wikidata أو OpenSubtitles. خط Jost من Owen Earl، رخصة SIL Open Font.</p>
+  </div>
+</footer>
+<script src="js/site.js?v=20261204010000" defer></script>
+</body>
+</html>

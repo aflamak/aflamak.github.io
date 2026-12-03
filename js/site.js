@@ -8,6 +8,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var STORE = 'aflamak-site-lang';
   var REPO = 'A7MAD17400/aflamak';
+  var AR_PAGE = /\/ar\/?$/.test(location.pathname);
 
   /* ---------- Arabic copy (Egyptian). English lives in the HTML. ---------- */
   var AR = {
@@ -82,10 +83,10 @@
     c2: 'معلومات الأفلام من IMDb و Cinemeta، وتفاصيل إضافية والأسامي العربي من <a href="https://www.wikidata.org">Wikidata</a>.',
     c3: 'الترجمة من <a href="https://www.opensubtitles.com">OpenSubtitles</a>.',
     fine: 'بوسترات الأفلام والصور اللي في اللقطات بتاعة أصحابها. أفلامك مشروع مستقل وملوش علاقة بـ Letterboxd أو IMDb أو Wikidata أو OpenSubtitles. خط Jost من Owen Earl، رخصة SIL Open Font.',
-    page_title: 'أفلامك: فولدر أفلامك، بقى مكتبة بجد',
-    page_desc: 'أفلامك برنامج مجاني لويندوز بيتعرّف على أفلامك، ويجيب البوستر والمعلومات والتقييم، ويرتّب الملفات في فولدرات نضيفة، ويساعدك تختار هتتفرج على إيه الليلة. بالعربي أو بالإنجليزي.',
+    page_title: 'أفلامك: برنامج مجاني لترتيب وتنظيم الأفلام على ويندوز',
+    page_desc: 'أفلامك برنامج مجاني لويندوز بيرتّب وينظّم الأفلام اللي على جهازك: بيتعرّف على كل فيلم، ويجيب البوستر والمعلومات وتقييم Letterboxd، ويقسّم الملفات في فولدرات نضيفة، ويساعدك تختار تتفرج على إيه. بالعربي والإنجليزي.',
     ver_prefix: 'آخر إصدار',
-    nav_play: 'جرّبه', sup_h: 'عجبك أفلامك؟', sup_d: 'البرنامج مجاني. لو حابب تدعمني عشان أكمّل تطويره، تقدر تبعت أي مبلغ على PayPal.', sup_btn: 'ادعمني على PayPal', fol_h: 'تابعني', fol_d: 'بنزّل محتوى جيمنج وأفلام. تابعني لو حابب.', fol_gaming: 'جيمنج', fol_movies: 'أفلام', fol_all: 'كل لينكاتي', duo_label: 'قارن الواجهة العربي بالإنجليزي', rail_top: 'فوق',
+    nav_play: 'جرّبه', nav_about: 'عنّي', about_h: 'عنّي', about_lead: 'أنا أحمد، اللي عمل أفلامك. وبعمل كمان محتوى عن الجيمنج والأفلام.', sup_h: 'عجبك أفلامك؟', sup_d: 'البرنامج مجاني. لو حابب تدعمني عشان أكمّل تطويره، تقدر تبعت أي مبلغ على PayPal.', sup_btn: 'ادعمني على PayPal', fol_h: 'تابعني', fol_d: 'بنزّل محتوى جيمنج وأفلام. تابعني لو حابب.', fol_gaming: 'جيمنج', fol_movies: 'أفلام', fol_all: 'كل لينكاتي', duo_label: 'قارن الواجهة العربي بالإنجليزي', rail_top: 'فوق',
     fx_hint: 'امسك فولدر وارميه، أو عدّي عليه تشوف الفيلم',
     play_eye: 'جرّبه بنفسك', play_h: 'شوف بيقرا الأسامي المتلخبطة إزاي', play_lead: 'دوس على أي ملف من التحميلات دي، وشوف أفلامك بيطلّع منه اسم الفيلم وسنته، وبيحطه في أنهي فولدر.',
     play_found: 'عرفه',
@@ -845,10 +846,12 @@
 
   function inPageLinks() {
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip') || e.defaultPrevented) return;
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
       var id = a.getAttribute('href').slice(1), el = id ? document.getElementById(id) : null;
       if (id && !el) return;
       e.preventDefault();
+      // the skip link (and the Arabic page, whose <base> points at the site root) need this handled here
+      if (a.classList.contains('skip') && el) { el.setAttribute('tabindex', '-1'); el.focus(); return; }
       var y = el && id !== 'top' ? el.getBoundingClientRect().top + scrollY - 76 : 0;
       if (doc.classList.contains('glide')) glideTo(y); else scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
       if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
@@ -965,8 +968,18 @@
   /* ---------- init ---------- */
   function start() {
     var want = 'en';
-    try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') want = q; else { var s = localStorage.getItem(STORE); if (s === 'ar' || s === 'en') want = s; } } catch (e) {}
-    $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    // old links to ?lang=ar go to the Arabic page
+    if (!AR_PAGE && q === 'ar') { location.replace('/ar/' + location.hash); return; }
+    if (AR_PAGE) want = 'ar';
+    else try { if (q === 'en') want = 'en'; else { var s = localStorage.getItem(STORE); if (s === 'ar') { location.replace('/ar/' + location.hash); return; } if (s === 'en') want = s; } } catch (e) {}
+    $$('.lang button').forEach(function (b) { b.addEventListener('click', function () {
+      var to = b.getAttribute('data-lang');
+      if (to === 'en' && AR_PAGE) { try { localStorage.setItem(STORE, 'en'); } catch (e) {} location.href = '/'; return; }
+      if (to === 'ar' && !AR_PAGE) { try { localStorage.setItem(STORE, 'ar'); } catch (e) {} location.href = '/ar/'; return; }
+      setLang(to, true);
+    }); });
     setLang(want, false);
     if (!location.hash || location.hash === '#top') scrollTo(0, 0);
     reveal(); heroFx(); how(); tour(); faq(); fetchVersion(); play(); widgets(); touches(); smoothScroll(); rail(); cursor(); duo(); headings(); tourPeek(); inPageLinks();
